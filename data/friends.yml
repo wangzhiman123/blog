@@ -221,6 +221,13 @@
   group: blogs
   weight: 29
 
+- nickname: "Levy的博客"
+  url: "https://levy.asia"
+  description: "技术、思考与生活碎片"
+  avatar: "https://levy.asia/_nuxt/avatar.DXs9uOgo.webp"
+  group: blogs
+  weight: 28
+
 # ============ 博客圈 ============
 - nickname: 若梦博客
   url: https://www.rmbk.cc/
