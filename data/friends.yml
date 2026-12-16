@@ -79,6 +79,68 @@
   group: tools
   weight: 72
 
+# ============ 博客圈 ============
+- nickname: 若梦博客
+  url: https://www.rmbk.cc/
+  description: 聚合优质博客
+  avatar: https://www.rmbk.cc/static/images/logo.png
+  avatar_fit: contain
+  group: circles
+  weight: 52
+
+- nickname: BlogFinder
+  url: https://bf.zzxworld.com
+  description: 发现优秀的个人博客
+  avatar: https://bf.zzxworld.com/images/logo-v2.png
+  avatar_fit: contain
+  group: circles
+  weight: 45
+
+- nickname: 博客集
+  url: https://bloginc.cn/
+  description: 致力于收集优秀的中文独立博客
+  avatar: https://bloginc.cn/favicon.ico
+  group: circles
+  weight: 43
+
+- nickname: BlogsClub
+  url: https://www.blogsclub.org/
+  description: 博客俱乐部
+  avatar: https://www.blogsclub.org/usr/themes/default/assets/images/blogsclub_web.svg
+  avatar_fit: contain
+  group: circles
+  weight: 41
+
+- nickname: 博客星球
+  url: https://www.blogplanet.cn/
+  description: 每一个博客都是一个独立星球！
+  avatar: https://www.blogplanet.cn/img/bkxq.png
+  group: circles
+  weight: 39
+
+- nickname: 博友圈
+  url: https://www.boyouquan.com/
+  description: 博客人的朋友圈
+  avatar: https://www.boyouquan.com/assets/images/sites/logo/logo-blue.svg
+  avatar_fit: contain
+  group: circles
+  weight: 37
+
+- nickname: 开往 · 友链接力
+  url: https://www.travellings.cn/
+  description: 让传统友链活跃起来，让网页相互接力，让流量相互流动
+  avatar: https://www.travellings.cn/assets/dark.png
+  avatar_fit: contain
+  group: circles
+  weight: 35
+
+- nickname: "笔墨迹"
+  url: "https://blogscn.fun/"
+  description: "链接博客，也保留博客本来的样子。"
+  avatar: "https://photo.xiangming.site/img/blogscn_icon.png"
+  group: circles
+  weight: 34
+
 # ============ 博友 ============
 - nickname: 买四个萝卜
   url: https://blog.msglbo.cn
@@ -227,65 +289,3 @@
   avatar: "https://levy.asia/_nuxt/avatar.DXs9uOgo.webp"
   group: blogs
   weight: 28
-
-# ============ 博客圈 ============
-- nickname: 若梦博客
-  url: https://www.rmbk.cc/
-  description: 聚合优质博客
-  avatar: https://www.rmbk.cc/static/images/logo.png
-  avatar_fit: contain
-  group: circles
-  weight: 52
-
-- nickname: BlogFinder
-  url: https://bf.zzxworld.com
-  description: 发现优秀的个人博客
-  avatar: https://bf.zzxworld.com/images/logo-v2.png
-  avatar_fit: contain
-  group: circles
-  weight: 45
-
-- nickname: 博客集
-  url: https://bloginc.cn/
-  description: 致力于收集优秀的中文独立博客
-  avatar: https://bloginc.cn/favicon.ico
-  group: circles
-  weight: 43
-
-- nickname: BlogsClub
-  url: https://www.blogsclub.org/
-  description: 博客俱乐部
-  avatar: https://www.blogsclub.org/usr/themes/default/assets/images/blogsclub_web.svg
-  avatar_fit: contain
-  group: circles
-  weight: 41
-
-- nickname: 博客星球
-  url: https://www.blogplanet.cn/
-  description: 每一个博客都是一个独立星球！
-  avatar: https://www.blogplanet.cn/img/bkxq.png
-  group: circles
-  weight: 39
-
-- nickname: 博友圈
-  url: https://www.boyouquan.com/
-  description: 博客人的朋友圈
-  avatar: https://www.boyouquan.com/assets/images/sites/logo/logo-blue.svg
-  avatar_fit: contain
-  group: circles
-  weight: 37
-
-- nickname: 开往 · 友链接力
-  url: https://www.travellings.cn/
-  description: 让传统友链活跃起来，让网页相互接力，让流量相互流动
-  avatar: https://www.travellings.cn/assets/dark.png
-  avatar_fit: contain
-  group: circles
-  weight: 35
-
-- nickname: "笔墨迹"
-  url: "https://blogscn.fun/"
-  description: "链接博客，也保留博客本来的样子。"
-  avatar: "https://photo.xiangming.site/img/blogscn_icon.png"
-  group: circles
-  weight: 34
