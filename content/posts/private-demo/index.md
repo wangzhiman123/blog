@@ -35,13 +35,15 @@ hidden_from_search: true
 ```yaml
 categories:
 - 私密
-password: "123456"
+password: "__PRIVATE_PASSWORD__"
 robots: "noindex, nofollow"
 ```
 
 3. 提交后，这篇文章就会出现在「私密」分类里，内容自动加密。
+   `password` 保持占位符不要改，真实密码统一放在 GitHub 仓库的 Secret `PRIVATE_CONTENT_PASSWORD` 里。
 
 ## 如何修改密码
 
-- 改文章密码：把每篇私密文章里的 `password` 改成新密码；
-- 改分类页门禁密码：改 `content/categories/私密/_index.md` 里的 `password_sha256`（SHA-256 哈希，注释里有计算方法）。
+- 所有私密文章和「私密」分类页共用同一个密码：GitHub 仓库 Settings → Secrets and variables → Actions → 修改 `PRIVATE_CONTENT_PASSWORD`；
+- 改完以后到 Actions 里重新运行一次「Hugo build and deploy」（或随便推一个提交）才会生效；
+- 不用逐篇改文章，也不用手动算分类页的 `password_sha256`（部署脚本会自动算）。
