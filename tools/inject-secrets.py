@@ -23,6 +23,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -66,11 +67,18 @@ def main() -> int:
 
     for path in sorted(CONTENT_DIR.rglob("*.md")):
         text = path.read_text(encoding="utf-8")
-        if PWD_TOKEN not in text and HASH_TOKEN not in text:
+        # 只替换文章开头两个 --- 之间的配置区（front matter），正文里示例代码中的
+        # 占位符保持原样，避免把真实密码写进要发布的文章内容里。
+        m = re.match(r"\A---\r?\n.*?\r?\n---(?=\r?\n|\Z)", text, flags=re.S)
+        if not m:
             continue
-        n_pwd = text.count(PWD_TOKEN)
-        n_hash = text.count(HASH_TOKEN)
-        text = text.replace(PWD_TOKEN, pwd_yaml).replace(HASH_TOKEN, pwd_sha256)
+        head = m.group(0)
+        if PWD_TOKEN not in head and HASH_TOKEN not in head:
+            continue
+        n_pwd = head.count(PWD_TOKEN)
+        n_hash = head.count(HASH_TOKEN)
+        head = head.replace(PWD_TOKEN, pwd_yaml).replace(HASH_TOKEN, pwd_sha256)
+        text = head + text[m.end():]
         path.write_text(text, encoding="utf-8", newline="\n")
         changed.append(str(path.relative_to(ROOT)))
         replaced_pwd += n_pwd
