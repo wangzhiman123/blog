@@ -2,7 +2,7 @@
 
 > 本仓库是个人博客的源代码。线上站点：**[2019527.xyz](https://2019527.xyz)**
 
-本站用来存放办案手记、类案复盘、诉讼程序笔记与文书模板，内容以民事诉讼、行政诉讼及司法案例研究为主，另有一小部分建站笔记与生活随笔。截至2026年11月8日，目前有 57 篇文章、约 12.7 万字。
+本站用来存放办案手记、类案复盘、诉讼程序笔记与文书模板，内容以民事诉讼、行政诉讼及司法案例研究为主，另有一小部分建站笔记与生活随笔。截至 2026 年 12 月 29 日，仓库内共 62 篇文章（含 1 篇私密示例文章），各栏目数量与总字数见首页看板。
 
 站内文章涉及的人物、金额、案号均已作脱敏处理，只讨论一般性的法律问题，**不构成针对任何个案的法律意见**。内容性质与转载规则见站内《免责声明》，个人信息处理说明见《隐私政策》。
 
@@ -11,8 +11,8 @@
 | 项目 | 内容 |
 | --- | --- |
 | 网址 | https://2019527.xyz |
-| 文章 | 57 篇 · 约 12.7 万字 |
-| 栏目 | 工作（41）· 学习（9）· 生活（7），下设非诉实务、诉讼实务、案例复盘、文书模板、办案工具、法律科普、建站笔记、日常随笔等子类 |
+| 文章 | 62 篇（含 1 篇私密示例） |
+| 栏目 | 工作 · 学习 · 生活 · 其他 · 私密，下设非诉实务、诉讼实务、案例复盘、文书模板、办案工具、法律科普、建站笔记、日常随笔等子类；「私密」分类需输入访问密码查看列表 |
 | 搜索 | Pagefind 本地静态索引，不依赖第三方服务 |
 | 评论 | Twikoo |
 | 订阅 | [/index.xml](https://2019527.xyz/index.xml)（RSS） |
@@ -28,9 +28,23 @@
 | 搜索 | Pagefind 1.4.0，构建时生成中文索引 |
 | 评论 | Twikoo 云函数 |
 | 统计 | 百度统计 + vercount 阅读量 |
+| 私密内容 | 分类页密码门禁 + 文章正文 AES-256-GCM 加密；真密码只存仓库 Secret `PRIVATE_CONTENT_PASSWORD`，构建时注入 |
 | 配置 | `config/_default`（通用）、`config/production`（正式站点地址） |
 
 两个小特色：每篇文章除网页外还会生成一份 `/index.md` 纯净 Markdown，方便 AI 助手和检索工具直接读取正文；`layouts/robots.txt` 放行 AI 爬虫，并声明内容可用于回答引用、不用于模型训练。
+
+## 说明文档（先看这里）
+
+完整文档在 [`docs/`](docs/README.md)，按需求分成五份：
+
+| 文档 | 内容 |
+| --- | --- |
+| [docs/README.md](docs/README.md) | 文档中心：导航、按任务速查、维护约定 |
+| [docs/01-新手入门与日常操作.md](docs/01-新手入门与日常操作.md) | 不懂代码也能用：发文章、改设置、图片、友链、私密文章操作、月度维护、故障排查 |
+| [docs/02-私密内容与密码访问.md](docs/02-私密内容与密码访问.md) | 私密分类门禁与文章加密：原理、Secret 配置、发私密文章、改密码、排查与安全边界 |
+| [docs/03-站点功能配置说明.md](docs/03-站点功能配置说明.md) | 每个功能改哪个文件：评论、看板、页脚、分类、分享图、工具页等 |
+| [docs/04-网站架构与代码学习路线.md](docs/04-网站架构与代码学习路线.md) | 技术栈、目录结构、构建流水线、主题覆盖、脚本样式地图、本地运行与练习 |
+| [docs/05-自定义域名-2019527.xyz.md](docs/05-自定义域名-2019527.xyz.md) | 域名、DNS、HTTPS 与 Site not found 排查 |
 
 ## 发一篇新文章（全程在网页上点，不用装软件）
 
@@ -65,13 +79,15 @@ authors:
 
 - 开头两个 `---` 之间这段叫 **front matter**（可以理解为「文章的身份证」），缩进和短横线别改坏。
 - `authors` 必须写 `王志满律师`，一字不差，否则作者归档页会分裂成两个。
-- `categories` 第一层只能是 **工作 / 学习 / 生活**，第二层从现有子类里选；实在没有合适的再新增。
+- `categories` 第一层常用 **工作 / 学习 / 生活 / 其他**，第二层从现有子类里选；实在没有合适的再新增。**需要密码保护的文章用 `- 私密`**，并额外写 `password: "__PRIVATE_PASSWORD__"`、`robots: "noindex, nofollow"`、`sitemap.disable: true`、`hidden_from_search: true`，详见 [私密内容文档](docs/02-私密内容与密码访问.md)。
 - 标签从下面「标签约定」里挑 2–4 个，标签是给读者按主题找文章的，不是文章的内容摘要。
 - `date` 用 `2026-11-08T09:00:00+08:00` 这种完整格式，末尾 `+08:00` 表示北京时间。
 
 ## 提交后自动完成的事（不用手动做）
 
 - 构建 Hugo、压缩资源并发布到 GitHub Pages。
+- 对带 `password` 的私密文章执行构建后加密（AES-256-GCM），并把私密文章和私密分类排除在收录与搜索之外。
+- 构建前从仓库 Secret `PRIVATE_CONTENT_PASSWORD` 注入私密内容密码（详见 [docs/02](docs/02-私密内容与密码访问.md)）。
 - 生成 Pagefind 搜索索引、站点地图 `sitemap.xml`、RSS。
 - 为每篇文章生成 `/index.md` 纯净 Markdown 版本。
 - 把新文章地址推送给百度与 IndexNow（需在仓库 Secrets 里配置 `BAIDU_TOKEN`）。
@@ -91,7 +107,12 @@ authors:
 | 爬虫规则 | `layouts/robots.txt` |
 | 页脚法务链接 | `layouts/_partials/custom/footer-legal.html` |
 | 构建与部署流程 | `.github/workflows/deploy.yml`（内有版本锁定和升级说明） |
-| 辅助脚本 | `tools/fetch-pv.py`（阅读量）、`tools/submit-urls.py`（推送收录）、`tools/make-og-image.ps1`（分享图） |
+| 私密内容密码 Secret | 仓库 Settings → Secrets and variables → Actions → `PRIVATE_CONTENT_PASSWORD`（网页上看不到内容） |
+| 私密分类门禁配置 | `content/categories/私密/_index.md`（`locked`、`locked_hint`） |
+| 私密门禁模板 / 自动解锁脚本 | `layouts/_partials/custom/locked-category.html`、`assets/js/custom.js` 的 `initLockedCategory()` / `initEncryptedAutoUnlock()` |
+| 私密密码注入 / 加密流程 | `tools/inject-secrets.py`、`deploy.yml` 的注入与加密步骤 |
+| 辅助脚本 | `tools/fetch-pv.py`（阅读量）、`tools/submit-urls.py`（推送收录）、`tools/make-og-image.ps1`（分享图）、`tools/inject-secrets.py`（私密密码注入） |
+| 全部说明文档 | `docs/README.md`（文档中心，按任务导航） |
 
 ## 标签约定
 
@@ -109,9 +130,10 @@ authors:
 
 - **版本已锁死**：`deploy.yml` 里 Hugo、Pagefind、Dart Sass 的版本都是固定值。升级前先看 Hugo 的 Breaking changes，一次只改一处，改完盯一眼线上。
 - **换域名要改三处**：`config/production/hugo.toml` 的 `baseURL`（结尾必须有斜杠）、`static/CNAME`、以及关于／隐私／免责三页里提到的域名。
-- **主题自动更新**：`.github/workflows/update-theme.yml` 是每周自动更新主题的工作流。主题是 beta 版，自动更新曾覆盖过自定义配置，建议在 Actions 页把它停用，需要时再手动升级。
+- **主题升级改为手动**：`.github/workflows/update-theme.yml` 已经取消每周自动更新，只在 Actions → `Update theme` → `Run workflow` 时手动触发。主题是 beta 版，自动更新曾覆盖过自定义配置，升级前先看 Release 说明，改完盯一眼线上，有问题 Revert。
+- **私密内容密码只放 Secret**：仓库和 `docs/` 里永远只写占位符 `__PRIVATE_PASSWORD__` / `__PRIVATE_PASSWORD_SHA256__`；改密码只改 GitHub Secret `PRIVATE_CONTENT_PASSWORD`（至少 12 位），改完要到 Actions 重跑一次部署才生效。Secret 缺失或太短会让构建失败（线上保留旧版本），排查看 `docs/02` 第 9 章。
 - **老文章的网址不要批量改**：GitHub Pages 做不了 301 跳转，改名会丢掉已收录的链接和外链；新文章用语义化网址即可。
-- **本地预览（进阶，可跳过）**：电脑上装好 Hugo extended 后，在仓库目录执行 `hugo server`，浏览器打开 `http://localhost:1313` 就能边写边看。
+- **本地预览（进阶，可跳过）**：电脑上装好 Hugo extended（0.169.0）和 Dart Sass 后，在仓库目录执行 `hugo server -D`，浏览器打开 `http://localhost:1313` 就能边写边看；完整构建、加密与还原占位符的步骤见 `docs/04` 第 8 章。
 
 ## 许可
 
