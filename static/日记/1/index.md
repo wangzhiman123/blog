@@ -1,4 +1,5 @@
 ---
+robots: "noindex, nofollow"
 title: 一场秋雨一场寒
 summary: "一场秋雨让南昌骤然转凉，记下这个来得格外晚的秋天和反常的天气。"
 description: "一场秋雨让南昌骤然转凉，记下这个来得格外晚的秋天和反常的天气。"
