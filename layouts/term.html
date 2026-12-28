@@ -16,17 +16,22 @@
     {{- if eq .Data.Plural "categories" -}}
       {{- partial "custom/category-term-nav.html" . -}}
     {{- end -}}
-    {{- partial "section/archive-header.html" (dict
-      "Pages" $pages
-      "Title" .Title
-      "Icon" $icon
-    ) -}}
-    {{- partial "section/archive-meta.html" (dict "Page" . "Pages" $pages) -}}
-    {{- partial "section/archive-list.html" (dict
-      "Page" .
-      "Pages" $pages
-      "Paginate" (.Site.Params.list.paginate | default .Site.Params.paginate)
-      "DateFormat" (.Site.Params.list.dateFormat | default "01-02")
-    ) -}}
+    {{- if and (eq .Data.Plural "categories") .Params.locked -}}
+      {{- /* 加密分类：先显示密码门禁，解锁后才显示文章列表 */ -}}
+      {{- partial "custom/locked-category.html" . -}}
+    {{- else -}}
+      {{- partial "section/archive-header.html" (dict
+        "Pages" $pages
+        "Title" .Title
+        "Icon" $icon
+      ) -}}
+      {{- partial "section/archive-meta.html" (dict "Page" . "Pages" $pages) -}}
+      {{- partial "section/archive-list.html" (dict
+        "Page" .
+        "Pages" $pages
+        "Paginate" (.Site.Params.list.paginate | default .Site.Params.paginate)
+        "DateFormat" (.Site.Params.list.dateFormat | default "01-02")
+      ) -}}
+    {{- end -}}
   </div>
 {{- end -}}

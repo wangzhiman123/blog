@@ -46,3 +46,7 @@
   icon: fa-solid fa-box-archive
   desc: 其他的都在这里
   children: []
+- name: 私密
+  icon: fa-solid fa-lock
+  desc: 输入访问密码后查看的私密内容
+  children: []

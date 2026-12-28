@@ -1,0 +1,52 @@
+{{- /*
+  加密分类的“门禁页”
+
+  什么时候用：分类的 _index.md 里写了 locked: true（见 content/categories/私密/_index.md）
+  怎么工作：
+    1. 先渲染一张密码卡片，文章列表包在 [data-locked-content] 里并加 hidden；
+    2. assets/js/custom.js 的 initLockedCategory() 校验输入密码的 SHA-256 是否等于
+       _index.md 里的 password_sha256，正确才去掉 hidden 显示列表；
+    3. 解锁状态记在 localStorage（按分类名分开存），下次进这个分类不用再输。
+  注意：这层门禁只挡普通访客（列表和标题仍存在于 HTML 源码里）；文章正文的保密靠
+       每篇文章 front matter 的 password 字段（FixIt 原生 AES 加密，见部署里的加密步骤）。
+*/ -}}
+
+{{- $pages := .Pages -}}
+{{- $icon := .Params.titleIcon | default (dict "Taxonomy" .Data.Singular "Slot" "term" | partial "function/get-taxonomy-icon.html") -}}
+{{- $hash := .Params.password_sha256 | default "" | lower -}}
+
+<div class="locked-gate" data-locked-gate data-term="{{ .Data.Term }}" data-hash="{{ $hash }}">
+  <div class="locked-gate__card">
+    <div class="locked-gate__icon" aria-hidden="true">
+      {{- dict "Class" "fa-solid fa-lock" | partial "plugin/icon.html" -}}
+    </div>
+    <h2 class="locked-gate__title">{{ .Title }}</h2>
+    <p class="locked-gate__desc">{{ .Params.locked_hint | default "该分类下的文章需要访问密码才能查看。" }}</p>
+    <form class="locked-gate__form" novalidate>
+      <label class="sr-only" for="locked-gate-input">访问密码</label>
+      <div class="locked-gate__field">
+        {{- dict "Class" "fa-solid fa-key" | partial "plugin/icon.html" -}}
+        <input id="locked-gate-input" class="locked-gate__input" type="password" placeholder="请输入访问密码" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      </div>
+      <button type="submit" class="locked-gate__btn">
+        {{- dict "Class" "fa-solid fa-unlock-keyhole me-1.5" | partial "plugin/icon.html" -}}解锁
+      </button>
+    </form>
+    <p class="locked-gate__error" role="alert" aria-live="polite" hidden></p>
+  </div>
+</div>
+
+<div class="locked-content" data-locked-content hidden>
+  {{- partial "section/archive-header.html" (dict
+    "Pages" $pages
+    "Title" .Title
+    "Icon" $icon
+  ) -}}
+  {{- partial "section/archive-meta.html" (dict "Page" . "Pages" $pages) -}}
+  {{- partial "section/archive-list.html" (dict
+    "Page" .
+    "Pages" $pages
+    "Paginate" (.Site.Params.list.paginate | default .Site.Params.paginate)
+    "DateFormat" (.Site.Params.list.dateFormat | default "01-02")
+  ) -}}
+</div>

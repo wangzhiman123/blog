@@ -1105,6 +1105,181 @@
     window.setTimeout(function () { observer.disconnect() }, 10000)
   }
 
+  // ---------------------------------------------------------------------------
+  // 加密分类门禁（/categories/私密/ 这类 locked: true 的分类页）
+  //
+  // 流程：模板 layouts/_partials/custom/locked-category.html 先把文章列表藏在
+  // [data-locked-content] 里（hidden），这里校验输入的密码：
+  //   输入 → SHA-256 → 跟 data-hash（分类 _index.md 里的 password_sha256）比对
+  // 通过后去掉 hidden 显示列表，并把解锁状态记进 localStorage，下次进不用再输。
+  // 同时把明文密码放进 sessionStorage（只在当前标签页有效），供文章页自动解锁。
+  //
+  // 注意：这是纯前端门禁，只能挡住普通访客；文章正文的保密靠 FixIt 原生密码加密。
+  // ---------------------------------------------------------------------------
+  var LOCKED_CATEGORY_KEY_PREFIX = 'locked-category:'
+  var LOCKED_PWD_SESSION_KEY = 'fixit-locked-pwd'
+
+  /** 计算字符串的 SHA-256（小写十六进制） */
+  function sha256Hex(text) {
+    var bytes = new TextEncoder().encode(text)
+    return window.crypto.subtle.digest('SHA-256', bytes).then(function (buffer) {
+      var view = new Uint8Array(buffer)
+      var hex = ''
+      for (var i = 0; i < view.length; i++)
+        hex += view[i].toString(16).padStart(2, '0')
+      return hex
+    })
+  }
+
+  /** 读取「分类名 → 密码」映射（sessionStorage，关掉标签页即清空） */
+  function readLockedPwdMap() {
+    try {
+      var raw = window.sessionStorage.getItem(LOCKED_PWD_SESSION_KEY)
+      var map = raw ? JSON.parse(raw) : {}
+      return map && typeof map === 'object' ? map : {}
+    }
+    catch (e) {
+      return {}
+    }
+  }
+
+  function saveLockedPwd(term, pwd) {
+    try {
+      var map = readLockedPwdMap()
+      map[term] = pwd
+      window.sessionStorage.setItem(LOCKED_PWD_SESSION_KEY, JSON.stringify(map))
+    }
+    catch (e) { /* 存不了就只影响自动解锁，不影响手动输入 */ }
+  }
+
+  function initLockedCategory() {
+    var gate = document.querySelector('[data-locked-gate]')
+    if (!gate)
+      return
+
+    var term = gate.getAttribute('data-term') || ''
+    var expected = (gate.getAttribute('data-hash') || '').toLowerCase()
+    var form = gate.querySelector('.locked-gate__form')
+    var input = gate.querySelector('.locked-gate__input')
+    var errorEl = gate.querySelector('.locked-gate__error')
+    var content = document.querySelector('[data-locked-content]')
+    if (!form || !input || !errorEl || !content)
+      return
+
+    function showContent() {
+      gate.hidden = true
+      content.hidden = false
+    }
+
+    function showError(message) {
+      errorEl.textContent = message
+      errorEl.hidden = false
+    }
+
+    if (!expected || !window.crypto || !window.crypto.subtle) {
+      showError('未配置分类密码或当前浏览器不支持校验，请更换现代浏览器访问。')
+      return
+    }
+
+    // 本机已解锁过（同一个分类），直接显示列表
+    try {
+      if (window.localStorage.getItem(LOCKED_CATEGORY_KEY_PREFIX + term) === expected) {
+        showContent()
+        return
+      }
+    }
+    catch (e) { /* 隐私模式可能禁用 localStorage，退回手动输入 */ }
+
+    input.focus()
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault()
+      var pwd = (input.value || '').trim()
+      if (!pwd) {
+        showError('请输入访问密码。')
+        input.focus()
+        return
+      }
+
+      sha256Hex(pwd).then(function (hash) {
+        if (hash !== expected) {
+          showError('密码不正确，请重试。')
+          input.select()
+          return
+        }
+        errorEl.hidden = true
+        try {
+          window.localStorage.setItem(LOCKED_CATEGORY_KEY_PREFIX + term, expected)
+        }
+        catch (e) { /* 记不住就每次手动输 */ }
+        saveLockedPwd(term, pwd)
+        showContent()
+      }).catch(function () {
+        showError('密码校验失败，请刷新页面重试。')
+      })
+    })
+
+    input.addEventListener('input', function () {
+      errorEl.hidden = true
+    })
+  }
+
+  /**
+   * 文章页自动解锁：如果当前标签页之前在某分类页输过密码，
+   * 且这篇文章的 .post-category 链接里有那个分类，就把密码填进主题的解密框并点解锁。
+   * 主题的解密器由模块脚本异步初始化，所以轮询等待它加上 .initialized。
+   */
+  function initEncryptedAutoUnlock() {
+    var encryptor = document.querySelector('article > fixit-encryptor')
+    if (!encryptor)
+      return
+
+    var map = readLockedPwdMap()
+    var terms = Object.keys(map)
+    if (!terms.length)
+      return
+
+    var links = document.querySelectorAll('.post-category')
+    var pwd = ''
+    for (var i = 0; i < links.length && !pwd; i++) {
+      var href = links[i].getAttribute('href') || ''
+      try {
+        href = decodeURIComponent(href)
+      }
+      catch (e) { /* 保持原样 */ }
+      for (var j = 0; j < terms.length; j++) {
+        if (href.indexOf('/categories/' + terms[j] + '/') !== -1) {
+          pwd = map[terms[j]]
+          break
+        }
+      }
+    }
+    if (!pwd)
+      return
+
+    var tries = 0
+    var timer = window.setInterval(function () {
+      tries++
+      if (encryptor.classList.contains('decrypted')) {
+        window.clearInterval(timer)
+        return
+      }
+      var input = encryptor.querySelector('.fixit-decryptor-input')
+      var button = encryptor.querySelector('.fixit-decryptor-btn')
+      if (encryptor.classList.contains('initialized') && input && button) {
+        window.clearInterval(timer)
+        if (input.value)
+          return
+        input.value = pwd
+        button.click()
+      }
+      else if (tries > 50) {
+        // 50 × 120ms ≈ 6 秒还没初始化好，放弃自动解锁（用户手动输入即可）
+        window.clearInterval(timer)
+      }
+    }, 120)
+  }
+
   function init() {
     mirrorBusuanzi()
     initTwikooFallback()
@@ -1116,6 +1291,8 @@
     initFriendSearch()
     initFootnoteJump()
     initImageZoom()
+    initLockedCategory()
+    initEncryptedAutoUnlock()
   }
 
   if (document.readyState === 'loading')

@@ -97,6 +97,12 @@ jobs:
         run: python3 tools/fetch-pv.py
       - name: Hugo build
         run: hugo --gc --minify --logLevel info
+      # 给带 password 的文章加密正文（FixIt 原生密码保护）。
+      # 必须放在 Hugo 构建之后、Pagefind 建索引之前：Hugo 输出的是带明文的占位模板，
+      # 这个工具扫描 public 下的 HTML，把它替换成 AES-256-GCM 密文。
+      # 版本固定，和 Hugo / Pagefind 一样不用 latest，避免将来行为变化。
+      - name: Encrypt password-protected posts
+        run: npx -y @hugo-fixit/encrypt@0.3.1 --input public
       # 生成 Pagefind 静态搜索索引（搜索框提速）。
       # 用固定版本 1.4.0，避免浮动 latest 在将来引入破坏性变更。
       # npx pagefind 默认下载 extended 版，对中文分词更友好，正适合本站。

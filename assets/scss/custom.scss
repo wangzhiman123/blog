@@ -1960,3 +1960,128 @@ main.fi-container > .page.home.posts {
     min-width: 0;
   }
 }
+
+// -----------------------------------------------------------------------------
+// 加密分类门禁（content/categories/私密/_index.md 里 locked: true 时显示）
+// 视觉对齐主题自带的密码解锁表单：圆角卡片 + 锁图标 + 输入框 + 主色按钮
+// 结构与交互见 layouts/_partials/custom/locked-category.html 和 custom.js
+// -----------------------------------------------------------------------------
+.locked-gate {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0 3rem;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.locked-gate__card {
+  width: 100%;
+  max-width: 24rem;
+  padding: 1.75rem 1.5rem 1.5rem;
+  text-align: center;
+  border: 1px solid var(--fi-global-border-color);
+  border-radius: 0.75rem;
+  background-color: var(--fi-global-background-color);
+  box-shadow: 0 8px 24px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.35));
+}
+
+.locked-gate__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 0.9rem;
+  border-radius: 50%;
+  color: var(--fi-primary);
+  background-color: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08));
+  font-size: 1.25rem;
+}
+
+.locked-gate__title {
+  margin: 0 0 0.45rem;
+  font-size: 1.2rem;
+  color: var(--fi-global-font-color);
+}
+
+.locked-gate__desc {
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+  color: var(--fi-global-font-tertiary-color);
+}
+
+.locked-gate__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.locked-gate__field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--fi-global-border-color);
+  border-radius: 0.5rem;
+  background-color: var(--fi-global-background-color);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:focus-within {
+    border-color: var(--fi-primary);
+    box-shadow: 0 0 0 2px light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.12));
+  }
+
+  > i {
+    flex-shrink: 0;
+    color: var(--fi-global-font-tertiary-color);
+    font-size: 0.8rem;
+  }
+}
+
+.locked-gate__input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 2.5rem;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--fi-global-font-color);
+
+  &::placeholder {
+    color: var(--fi-global-font-quaternary-color);
+  }
+}
+
+.locked-gate__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  background-color: var(--fi-primary);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+.locked-gate__error {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: #d94848;
+}
+
+.locked-content[hidden] {
+  display: none;
+}
