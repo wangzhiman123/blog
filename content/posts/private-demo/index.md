@@ -7,8 +7,10 @@ tags:
 - 示例
 summary: "属于「私密」分类的示例文章，输入访问密码后即可阅读全文。"
 description: "私密分类示例文章，用于验证分类密码与文章加密效果。"
-# 文章级密码：FixIt 原生加密，构建后由 @hugo-fixit/encrypt 把正文加密成密文
-password: "123456"
+# 文章级密码：占位符，真实密码不写进仓库。
+# 部署时 tools/inject-secrets.py 用仓库 Secret「PRIVATE_CONTENT_PASSWORD」替换，
+# 再由 Hugo + @hugo-fixit/encrypt 把正文加密成密文。改密码 → 改 Secret 后重新部署。
+password: "__PRIVATE_PASSWORD__"
 # 密码输入框里的提示文字
 message: "请输入访问密码"
 # 不让搜索引擎收录私密文章

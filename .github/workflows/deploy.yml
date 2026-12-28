@@ -36,6 +36,7 @@ on:
       - 'i18n/**'
       - 'static/**'
       - 'themes/**'
+      - 'tools/**'
       - '.github/workflows/deploy.yml'
   workflow_run:
     workflows: ['Update theme']
@@ -89,6 +90,14 @@ jobs:
       # 但 2026-11-01 试过 npm 全局安装 sass@1.107.1，Hugo 构建会失败，先保持现状。
       - name: Setup Dart Sass
         uses: dw-labs-org/dart-sass-gha@v1.0.1
+      # 私密内容（私密分类 + 加密文章）的真实密码只存在仓库 Secret
+      # 「PRIVATE_CONTENT_PASSWORD」里，仓库源码中一律是占位符。
+      # 这里在构建前临时替换：没配 Secret 或密码太短会直接失败，
+      # 线上一律保留上一次成功的版本；改完 Secret 后要重跑一次部署才生效。
+      - name: Inject private content password
+        env:
+          PRIVATE_CONTENT_PASSWORD: ${{ secrets.PRIVATE_CONTENT_PASSWORD }}
+        run: python3 tools/inject-secrets.py
       # 首页「热门文章」要先有阅读量数据：逐篇查 vercount 的只读接口（约 25 秒）。
       # 故意不设 continue-on-error: false —— 接口偶尔抽风是常事，不能让它把整站发布卡死。
       # 脚本失败时不写 data/pv.json，页面上的榜单自动隐藏（宁可不显示，也不显示全 0）。
