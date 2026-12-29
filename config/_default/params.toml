@@ -107,7 +107,7 @@ fraction = true
 # Whether to enable the fontawesome extended syntax.
 fontawesome = true
 # License info (HTML format is supported).
-license = '<a rel="license external nofollow noopener noreferrer" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a>'
+license = '<a rel="license external nofollow noopener noreferrer" href="https://github.com/wangzhiman123/blog/blob/main/LICENSE" target="_blank">MITNC-1.0 (MIT + No-Claude)</a>'
 # Page style.
 # Available values: ["narrow", "normal", "wide", ...]
 page_style = "normal"
@@ -759,7 +759,8 @@ lazy_load = true
 # allow = "/"
 # ```
 [robots]
-# Allow AI crawlers (unblock GPTBot/ClaudeBot etc.) + Content-Signal comment + AI hidden hint.
+# Theme built-in robots.txt toggle only; this site overrides layouts/robots.txt
+# (Claude/Anthropic blocked site-wide; other crawlers allowed; see docs/06).
 allow_crawlers = false
 
 # Third-party library configuration for some custom CSS and JS files.

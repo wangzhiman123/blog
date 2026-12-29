@@ -6,6 +6,8 @@
 
 站内文章涉及的人物、金额、案号均已作脱敏处理，只讨论一般性的法律问题，**不构成针对任何个案的法律意见**。内容性质与转载规则见站内《免责声明》，个人信息处理说明见《隐私政策》。
 
+> **许可与使用限制**：本站内容、文档与原创代码采用 **MITNC-1.0（MIT + No-Claude）** 许可，禁止 Anthropic 及其关联方、代理及 Claude 等自动化服务抓取、索引、训练、微调、再分发或以任何形式使用。详见 [LICENSE](LICENSE) 与 [docs/06-许可与访问控制.md](docs/06-许可与访问控制.md)。
+
 ## 站点一览
 
 | 项目 | 内容 |
@@ -16,7 +18,7 @@
 | 搜索 | Pagefind 本地静态索引，不依赖第三方服务 |
 | 评论 | Twikoo |
 | 订阅 | [/index.xml](https://2019527.xyz/index.xml)（RSS） |
-| 文章许可 | CC BY-NC-SA 4.0（注明作者与出处） |
+| 文章与内容许可 | MITNC-1.0（MIT + No-Claude） |
 
 ## 技术栈
 
@@ -31,11 +33,11 @@
 | 私密内容 | 分类页密码门禁 + 文章正文 AES-256-GCM 加密；真密码只存仓库 Secret `PRIVATE_CONTENT_PASSWORD`，构建时注入 |
 | 配置 | `config/_default`（通用）、`config/production`（正式站点地址） |
 
-两个小特色：每篇文章除网页外还会生成一份 `/index.md` 纯净 Markdown，方便 AI 助手和检索工具直接读取正文；`layouts/robots.txt` 放行 AI 爬虫，并声明内容可用于回答引用、不用于模型训练。
+两个小特色：每篇文章除网页外还会生成一份 `/index.md` 纯净 Markdown，方便普通搜索引擎与未在禁止名单内的 AI 助手直接读取正文；`layouts/robots.txt` 对 Claude / Anthropic 系爬虫、抓取器与代理浏览器整站拒绝，并写入 `__usage_ai-training` 训练退出标记，其他搜索引擎与 AI 助手默认放行（声明不用于模型训练）。
 
 ## 说明文档（先看这里）
 
-完整文档在 [`docs/`](docs/README.md)，按需求分成五份：
+完整文档在 [`docs/`](docs/README.md)，按需求分成六份：
 
 | 文档 | 内容 |
 | --- | --- |
@@ -45,6 +47,7 @@
 | [docs/03-站点功能配置说明.md](docs/03-站点功能配置说明.md) | 每个功能改哪个文件：评论、看板、页脚、分类、分享图、工具页等 |
 | [docs/04-网站架构与代码学习路线.md](docs/04-网站架构与代码学习路线.md) | 技术栈、目录结构、构建流水线、主题覆盖、脚本样式地图、本地运行与练习 |
 | [docs/05-自定义域名-2019527.xyz.md](docs/05-自定义域名-2019527.xyz.md) | 域名、DNS、HTTPS 与 Site not found 排查 |
+| [docs/06-许可与访问控制.md](docs/06-许可与访问控制.md) | MITNC-1.0 许可要点、robots / 训练退出标记、Cloudflare 与 GitHub 侧屏蔽配置、验收与限制 |
 
 ## 发一篇新文章（全程在网页上点，不用装软件）
 
@@ -104,7 +107,8 @@ authors:
 | 关于 / 隐私政策 / 免责声明 | `content/about/`、`content/privacy/`、`content/disclaimer/` 下的 `index.md` |
 | 友情链接 | `data/friends.yml` |
 | 搜索引擎验证标签 | `layouts/_partials/custom/seo-verify.html` |
-| 爬虫规则 | `layouts/robots.txt` |
+| 爬虫规则 | `layouts/robots.txt`（Claude / Anthropic 整站拒绝；其他搜索引擎默认放行） |
+| 许可与访问限制 | `LICENSE`（MITNC-1.0）、`docs/06-许可与访问控制.md`、`content/disclaimer/index.md` 第七节 |
 | 页脚法务链接 | `layouts/_partials/custom/footer-legal.html` |
 | 构建与部署流程 | `.github/workflows/deploy.yml`（内有版本锁定和升级说明） |
 | 私密内容密码 Secret | 仓库 Settings → Secrets and variables → Actions → `PRIVATE_CONTENT_PASSWORD`（网页上看不到内容） |
@@ -137,5 +141,9 @@ authors:
 
 ## 许可
 
-- 仓库内的模板与脚本代码沿用上游的 MIT 许可，见 `LICENSE`。
-- 站内文章内容采用 **CC BY-NC-SA 4.0**，转载请注明作者与出处，具体以站内《免责声明》为准。
+本站原创文章、说明文档与站点原创代码采用 **MITNC-1.0（MIT + No-Claude）** 许可：在 MIT 通用授权条款基础上，增加禁止 Anthropic 及其关联方、代理，以及 Claude、ClaudeBot、Claude-User、Claude-SearchBot、Claude-Agent 等模型、代理浏览器与自动化服务抓取、索引、训练、微调、再分发或以任何形式使用的限制。完整条款以 [`LICENSE`](LICENSE) 为准，说明与平台配置见 [docs/06-许可与访问控制.md](docs/06-许可与访问控制.md)。
+
+- 主题 FixIt、shortcode-docs-bookmark 及仓库中派生自上游模板的部分仍适用其原有 MIT 许可与版权声明。
+- 站内文章原「CC BY-NC-SA 4.0」表述已统一改为 MITNC-1.0，具体以站内《免责声明》第七节与 `LICENSE` 为准。
+- `MITNC-1.0` 属于自定义许可，不是 SPDX 标准标识，也不是 OSI 认可的开源许可；GitHub 可能只显示为 “Other / View license”。
+- 以上为许可与配置说明，不构成法律意见；该自定义条款能否在具体司法辖区执行，需另行评估。

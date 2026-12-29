@@ -1,17 +1,42 @@
 # -------------------------------------------------------------------------------------
 # robots.txt —— 本站自建版本，覆盖主题 themes/FixIt/layouts/robots.txt
 #
-# 与主题原版的三个差别：
-#   1. 不屏蔽 AI 爬虫（GPTBot / ClaudeBot / PerplexityBot / OAI-SearchBot 等），
-#      目的是让 AI 助手在回答问题时能读取并引用本站文章；
-#   2. 去掉主题硬编码的 Disallow: /*.md$，让每篇文章的 Markdown 纯净版可被抓取；
-#   3. 修掉主题模板的换行问题 —— 原版会把 Sitemap 粘在上一行 Disallow 后面变成
+# 与主题原版的差别：
+#   1. 屏蔽 Claude / Anthropic 系爬虫、抓取器与代理浏览器（ClaudeBot、Claude-SearchBot、
+#      Claude-User、Claude-Agent 及旧标识 anthropic-ai / Claude-Web），整站 Disallow: /；
+#      同时写入 IETF aipref 共同训练退出标记 __usage_ai-training；
+#   2. 对其他未点名的普通搜索引擎与 AI 助手默认放行，只声明不用于模型训练；
+#   3. 去掉主题硬编码的 Disallow: /*.md$，让每篇文章的 Markdown 纯净版可被普通爬虫读取；
+#   4. 修掉主题模板的换行问题 —— 原版会把 Sitemap 粘在上一行 Disallow 后面变成
 #      "Disallow: /Sitemap: https://..."，导致 sitemap 声明失效。
 #
-# 仍然屏蔽的只有不产生读者、只抓数据的 SEO 监测类爬虫。
+# 仍然屏蔽 SEO 数据抓取类爬虫与 Common Crawl。
 # 更新主题后如果访问 /robots.txt 发现又变回原样，说明本文件覆盖失效了。
+#
+# 注意：robots.txt 只对自愿遵守的自动化抓取生效，不能阻止无视规则的抓取或人工访问；
+# GitHub Pages 也不能按 UA / IP 返回 403。需要强制拦截时，按 docs/06 在 Cloudflare 等
+# 反向代理 / WAF 层处理。
 # -------------------------------------------------------------------------------------
 
+# ------- Claude / Anthropic 系：整站拒绝（具名规则优先于通用声明） -------
+# ClaudeBot：模型训练抓取；Claude-SearchBot：搜索索引；Claude-User：按用户指令抓取。
+# Claude-Agent：Anthropic 托管浏览器 UA 中的标记，浏览器型流量通常不读 robots.txt，
+# 这里一并声明，实际拦截要在代理 / WAF 按 UA + 官方 IP 清单处理。
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Claude-Agent
+User-agent: anthropic-ai
+User-agent: Claude-Web
+Disallow: /
+
+# IETF aipref 共同训练退出标记（Anthropic 自 2026-10-30 起承认；OpenAI / Google / 微软
+# 也已宣布支持或计划支持）。只表达「不用于 AI 训练」，不替代上面的抓取屏蔽；
+# 通配符组 * 不会匹配该标记，必须单独列出。
+User-agent: __usage_ai-training
+Disallow: /
+
+# ------- 其他未点名的普通搜索引擎与 AI 助手：默认放行 -------
 User-agent: *
 
 # Disallow: /images/
@@ -22,10 +47,10 @@ Disallow: /*link/
 Disallow: /*offline/
 Disallow: /*404.html$
 
-# 允许 AI 读取与引用，但声明不用于模型训练（非标准指令，供遵守它的爬虫参考）
+# 对未点名对象：允许搜索与回答引用，但声明不用于模型训练（非标准指令，供遵守它的爬虫参考）
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 
-# ------- 仅屏蔽 SEO 数据抓取类爬虫（不影响任何 AI 助手） -------
+# ------- 仅屏蔽 SEO 数据抓取类爬虫（不影响普通搜索引擎） -------
 
 User-agent: MJ12bot
 Disallow: /

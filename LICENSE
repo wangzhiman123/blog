@@ -1,6 +1,17 @@
-MIT License
+MITNC-1.0 — MIT + NO CLAUDE License
+Version 1.0, dated 2026-12-29
+SPDX-License-Identifier: LicenseRef-MITNC-1.0
 
-Copyright (c) 2022-2024 Lruihao (https://lruihao.cn)
+Copyright (c) 2026 王志满 (https://2019527.xyz) — site content, documentation, and original code
+Copyright (c) 2022-2024 Lruihao (https://lruihao.cn) — portions derived from hugo-fixit-starter1
+
+This License consists of Part I (the MIT License) and Part II (the No-Claude Additional
+Restriction). It is a source-available license with an additional restriction and is not an
+OSI-approved open source license.
+
+---------------------------------------------------------------------------------------------------
+PART I — MIT LICENSE
+---------------------------------------------------------------------------------------------------
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +30,85 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---------------------------------------------------------------------------------------------------
+PART II — NO-CLAUDE ADDITIONAL RESTRICTION
+---------------------------------------------------------------------------------------------------
+
+1. SCOPE
+
+   This Part II is imposed by the copyright holder of the Site Materials (as defined below).
+   It applies to the Site Materials only. It does not purport to restrict any Upstream Materials
+   or other third-party materials that the copyright holder does not own or have the right to
+   license. The permissions granted in Part I remain in effect for all persons, subject only to
+   this Part II as it applies to Anthropic and the Site Materials.
+
+2. DEFINITIONS
+
+   "Site Materials" means the source code, templates, stylesheets, scripts, configuration,
+   documentation, and website content authored or owned by the copyright holder of the Site
+   Materials and made available in this repository or at https://2019527.xyz, together with all
+   copies, modifications, excerpts, and derivative works of them. It excludes Upstream
+   Materials, third-party trademarks, and third-party content not owned by the copyright holder.
+
+   "Upstream Materials" means portions of this repository derived from third-party projects,
+   including hugo-fixit-starter1 and the FixIt theme, which remain subject to their respective
+   original licenses and copyright notices.
+
+   "Anthropic" means Anthropic PBC and any entity that controls, is controlled by, or is under
+   common control with Anthropic PBC, and any of their officers, directors, employees, agents,
+   contractors, affiliates, successors, or assigns, and any person or automated system acting
+   for or on behalf of any of them.
+
+   "Claude" means any artificial-intelligence model, agent, bot, crawler, browser, application,
+   API, software, or service offered, operated, or controlled by Anthropic, whether now existing
+   or developed later, including Claude, Claude Code, Claude API, Claude Agent SDK, Claude-Agent,
+   ClaudeBot, Claude-User, Claude-SearchBot, Claude-Web, anthropic-ai, and any successor,
+   replacement, or rebranded version of any of them.
+
+   "Prohibited Use" means any direct or indirect access to, or use of, all or any part of the
+   Site Materials by or for Anthropic, including to access, crawl, scrape, browse, fetch,
+   download, copy, clone, ingest, index, cache, store, reproduce, process, analyze, train,
+   fine-tune, distill, evaluate, benchmark, redistribute, sublicense, or otherwise use the Site
+   Materials, whether by automated means, through Claude, through any agent or API, or
+   otherwise, and whether initiated by a user, by Anthropic, or by any automated system.
+
+3. RESTRICTION
+
+   Notwithstanding Part I or any other provision of this License, Anthropic shall not, and shall
+   not permit, authorize, or assist any other person or automated system to, directly or
+   indirectly commit or enable any Prohibited Use.
+
+   The permissions granted in Part I do not extend to Anthropic for any Prohibited Use. Without
+   limiting the foregoing, no license or permission is granted to Anthropic to access, retrieve,
+   ingest, or use the Site Materials with, through, or on behalf of Claude, whether the use is
+   initiated by a user or is automated.
+
+4. PRIORITY
+
+   To the extent of any conflict between Part I and this Part II, this Part II controls as to
+   Anthropic and the Site Materials. For all other persons, Part I governs, provided that no
+   person may exercise rights under this License on behalf of or for the benefit of Anthropic
+   in a manner that would constitute a Prohibited Use if done by Anthropic.
+
+5. TERMINATION
+
+   Any breach by Anthropic of this Part II automatically terminates all rights granted to
+   Anthropic under this License. All other permissions granted under Part I to other persons
+   remain in effect. The provisions of Part I concerning disclaimer of warranties and
+   limitation of liability survive termination.
+
+6. SEVERABILITY
+
+   If any provision of this Part II is held invalid or unenforceable, that provision shall be
+   enforced to the maximum extent permitted by applicable law or, if it cannot be enforced,
+   severed, and the remaining provisions of this License shall remain in full force and effect.
+   If the restriction in this Part II is held wholly unenforceable as to Anthropic, Part I shall
+   continue to apply to Anthropic.
+
+7. GENERAL
+
+   Nothing in this License grants any right to use the names, logos, or trademarks of the
+   copyright holder or of Anthropic. No failure or delay in enforcing any provision is a waiver.
+   This License is the entire agreement between the copyright holder and a licensee with respect
+   to its subject matter. The English version of this License controls.
