@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://2019527.xyz/posts/jiangxi-traffic-compensation/">
+<link rel="icon" href="/favicon.ico">
+<title>江西省交通事故赔偿计算指南（2026—2027年度）：标准、公式、责任比例与速算表</title>
+<meta name="description" content="2027年江西省交通事故赔偿怎么算：18项赔偿、2025年度标准、责任比例、交强险与商业险赔付顺序，附在线速算表。">
+<style>
+:root{
+  --paper:#f5f2ea; --card:#fffdf8; --ink:#1f2a30; --muted:#5f6d74;
+  --line:#e4ded0; --line-strong:#cfc6b4; --brand:#0f5f63; --brand-deep:#0b4447;
+  --brand-soft:#eaf2f0; --accent:#b4552d; --accent-soft:#fbeee6; --gold:#c39a52;
+  --gray-soft:#f1efe9; --blue-soft:#e8eef4;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.hero{background:
+  radial-gradient(900px 320px at 88% -10%, rgba(195,154,82,.28), transparent 60%),
+  radial-gradient(600px 240px at 0% 110%, rgba(255,255,255,.10), transparent 60%),
+  linear-gradient(135deg,#0b4447 0%,#0f5f63 58%,#124f52 100%);
+  color:#fff;padding:56px 0 46px;border-bottom:4px solid var(--gold)}
+.hero-inner{max-width:1080px;margin:0 auto;padding:0 28px}
+.back-home{display:inline-block;color:#cfe2df;text-decoration:none;font-size:12.5px;margin-bottom:18px;border-bottom:1px solid rgba(207,226,223,.35);padding-bottom:2px}
+.back-home:hover{color:#fff;border-bottom-color:#fff}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.16em;color:#e9d7b4;text-transform:uppercase;margin-bottom:16px}
+.kicker::before{content:"";width:30px;height:1px;background:#e9d7b4;display:inline-block}
+h1{font-family:var(--serif);font-size:38px;line-height:1.32;margin:0 0 14px;font-weight:700;letter-spacing:.01em}
+.hero .sub{font-size:17px;color:#d8e7e4;max-width:760px;margin:0 0 24px;line-height:1.75}
+.meta{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;color:#bfd5d2;border-top:1px solid rgba(255,255,255,.18);padding-top:16px}
+.meta b{color:#fff;font-weight:600}
+.layout{max-width:1080px;margin:0 auto;padding:34px 24px 90px;display:grid;grid-template-columns:212px minmax(0,1fr);gap:34px;align-items:start}
+.toc{position:sticky;top:22px;font-size:13px;background:transparent}
+.toc-title{font-family:var(--serif);font-size:13px;letter-spacing:.12em;color:var(--muted);margin:0 0 10px;padding-left:12px;border-left:2px solid var(--gold)}
+.toc a{display:block;color:var(--muted);text-decoration:none;padding:5px 0 5px 12px;border-left:2px solid transparent;line-height:1.45}
+.toc a:hover{color:var(--brand);border-left-color:var(--brand)}
+.toc .toc-sub{padding-left:24px;font-size:12px;color:#8a969b}
+.article{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:44px 48px 52px;box-shadow:0 10px 28px rgba(31,42,48,.05);min-width:0}
+.article p{margin:0 0 18px;color:#2c383e}
+.article h2{font-family:var(--serif);font-size:26px;line-height:1.4;margin:52px 0 18px;padding-top:4px;position:relative;scroll-margin-top:20px}
+.article h2:first-of-type{margin-top:8px}
+.article h2 .num{font-family:var(--sans);font-size:12px;letter-spacing:.08em;color:var(--accent);display:block;margin-bottom:6px;font-weight:700}
+.article h3{font-size:18px;margin:30px 0 10px;color:var(--brand-deep);line-height:1.5}
+.article h4{font-size:15px;margin:22px 0 8px;color:#2c383e}
+.article strong{color:#16242a}
+.article a{color:var(--brand)}
+.lead{font-size:17.5px;line-height:1.9;color:#26343a;border-left:3px solid var(--accent);padding-left:18px;margin:0 0 26px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 8px}
+.kpi{border:1px solid var(--line);background:#fbf8f0;padding:16px 14px 14px;border-top:3px solid var(--brand)}
+.kpi .k-label{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:6px;min-height:36px}
+.kpi .k-val{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--brand-deep);line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi .k-unit{font-size:12px;color:var(--muted);font-weight:400;margin-left:2px}
+.kpi .k-note{font-size:11.5px;color:#8a969b;margin-top:5px}
+.callout{background:var(--brand-soft);border:1px solid #cfe0dd;border-radius:3px;padding:16px 18px;margin:20px 0 24px;font-size:14.5px;line-height:1.8}
+.callout.warn{background:var(--accent-soft);border-color:#ecd0bd}
+.callout .c-title{font-weight:700;color:var(--brand-deep);margin-bottom:4px;font-size:14px;letter-spacing:.02em}
+.callout.warn .c-title{color:#8a3d1e}
+.formula{background:#f7f9f8;border:1px dashed #b9cfcb;border-left:4px solid var(--brand);padding:14px 18px;margin:16px 0 20px;font-size:15px;line-height:1.9;font-variant-numeric:tabular-nums;overflow-x:auto}
+.formula code{font-family:"Georgia","Times New Roman",var(--serif);font-size:16px;color:#123c3f;background:transparent;white-space:nowrap}
+.formula .muted{color:var(--muted);font-size:13px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:22px 0 26px}
+.flow-step{flex:1 1 150px;background:#fbf8f0;border:1px solid var(--line);padding:12px 12px 10px;position:relative;min-width:140px}
+.flow-step .fs-n{font-size:11px;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.flow-step .fs-t{font-weight:700;font-size:14px;margin:2px 0 3px;color:#1c2b31}
+.flow-step .fs-d{font-size:12px;color:var(--muted);line-height:1.55}
+.flow-arrow{align-self:center;color:var(--gold);font-size:18px;font-weight:700;flex:0 0 auto}
+.table-wrap{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.65;background:#fff}
+caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--muted);padding:0 0 8px}
+th{background:#edf3f1;color:#173b3d;font-weight:700;text-align:left;padding:10px 10px;border-bottom:1px solid var(--line-strong);border-right:1px solid #e8e2d6;white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid #eee9dd;border-right:1px solid #f0ece2;vertical-align:top}
+th:last-child,td:last-child{border-right:none}
+tbody tr:nth-child(even) td{background:#fbf9f4}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.center,th.center{text-align:center}
+tr.sub td{background:#f2f6f5 !important;font-weight:700;color:#173b3d}
+tr.total td{background:#0f5f63 !important;color:#fff;font-weight:700}
+tr.total td.num{color:#fff}
+.small{font-size:12.5px;color:var(--muted)}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border:1px solid #d8cfbe;color:#7a6a4e;border-radius:2px;vertical-align:1px;margin-left:4px}
+.case{border:1px solid var(--line);background:#fdfbf5;margin:22px 0 26px;padding:0}
+.case-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;background:#f3eee2;padding:12px 18px;border-bottom:1px solid var(--line)}
+.case-head h4{margin:0;font-size:16px;color:#2a2520}
+.case-head .case-tag{font-size:12px;color:#7a6a4e}
+.case-body{padding:16px 18px 6px}
+.case-body p{font-size:14px;margin-bottom:10px}
+.case-result{background:#0f5f63;color:#fff;padding:12px 18px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 26px;align-items:baseline}
+.case-result b{font-size:18px;font-family:var(--serif)}
+.case-result span{color:#cfe2df}
+ol,ul{padding-left:1.35em;margin:0 0 18px}
+li{margin-bottom:8px}
+.checklist{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+.checklist li{position:relative;padding-left:26px;font-size:14px;line-height:1.7;margin:0}
+.checklist li::before{content:"✓";position:absolute;left:0;top:0;color:var(--brand);font-weight:700}
+.qa{border-top:1px solid var(--line);padding:14px 0 4px}
+.qa:last-child{border-bottom:1px solid var(--line)}
+.qa .q{font-weight:700;color:#1c2b31;margin-bottom:4px}
+.qa .a{font-size:14.5px;color:#3a474d;margin:0}
+.legal-list{counter-reset:legal;list-style:none;padding:0;margin:0}
+.legal-list li{position:relative;padding-left:36px;margin-bottom:10px;font-size:14px;line-height:1.75}
+.legal-list li::before{counter-increment:legal;content:counter(legal,decimal-leading-zero);position:absolute;left:0;top:1px;font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.05em}
+.appendix table{font-size:12.5px}
+.appendix th{background:#f0ece1}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+/* calculator */
+.calculator{border:1px solid var(--line-strong);background:#fbfaf5;margin:26px 0 10px;border-radius:3px;overflow:hidden}
+.calc-head{background:#0f5f63;color:#fff;padding:16px 22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
+.calc-head h3{margin:0;color:#fff;font-size:18px;font-family:var(--serif)}
+.calc-head span{font-size:12px;color:#bcd6d3}
+#calcForm{padding:18px 22px 6px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px}
+fieldset{border:1px solid #e2dccd;background:#fffdf8;margin:0;padding:12px 14px 14px;min-width:0}
+legend{font-size:12.5px;font-weight:700;color:var(--brand-deep);padding:0 6px;letter-spacing:.03em}
+.field{display:grid;grid-template-columns:minmax(0,1fr) 128px;align-items:center;gap:8px;margin-bottom:8px}
+.field:last-child{margin-bottom:0}
+.field>label{font-size:13px;color:#334147;line-height:1.45}
+.input-wrap{display:flex;align-items:center;border:1px solid #cfc6b4;background:#fff8df;border-radius:2px;overflow:hidden}
+.input-wrap input,.input-wrap select{width:100%;border:0;background:transparent;padding:6px 7px;font:inherit;font-size:13px;color:#1c2b31;text-align:right;outline:none;min-width:0}
+.input-wrap select{text-align:left;padding-right:4px}
+.input-wrap input:focus,.input-wrap select:focus{background:#fff}
+.input-wrap .unit{font-size:11.5px;color:#7c8790;padding-right:6px;flex:0 0 auto;white-space:nowrap}
+.input-wrap input:disabled{color:#9aa4a9;background:#f1efe8}
+.checkline{display:flex;align-items:center;gap:6px;font-size:13px;color:#334147;margin:4px 0 6px}
+.checkline input{accent-color:var(--brand);width:15px;height:15px}
+.calc-actions{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:6px 22px 16px}
+.calc-actions button{border:1px solid var(--brand);background:var(--brand);color:#fff;padding:7px 16px;font:inherit;font-size:13px;border-radius:2px;cursor:pointer}
+.calc-actions button:hover{background:var(--brand-deep)}
+.calc-actions .hint{font-size:12px;color:var(--muted)}
+.calc-results{border-top:1px dashed var(--line-strong);padding:18px 22px 20px;background:#fff}
+.result-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:6px}
+.rc{border:1px solid var(--line);padding:12px 12px 10px;background:#fbf8f0}
+.rc .rc-label{font-size:12px;color:var(--muted);display:block;margin-bottom:3px}
+.rc strong{font-family:var(--serif);font-size:21px;color:#1b3437;font-variant-numeric:tabular-nums;line-height:1.25;display:block;word-break:break-all}
+.rc.primary{background:#0f5f63;border-color:#0f5f63}
+.rc.primary .rc-label{color:#bcd6d3}
+.rc.primary strong{color:#fff}
+.rc.amber{background:#fbf1e2;border-color:#e6d2b4}
+.ratio-note{font-size:12.5px;color:var(--muted);margin:6px 0 16px}
+.stack-bar{display:flex;height:18px;background:#ece8dd;border-radius:2px;overflow:hidden;margin:4px 0 8px}
+.stack-bar span{display:block;height:100%}
+.stack-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#48565c;margin-bottom:16px}
+.stack-legend i{display:inline-block;width:9px;height:9px;margin-right:5px;vertical-align:0}
+.calc-results h4{font-size:14px;margin:16px 0 8px;color:#1c2b31}
+.calc-table{font-size:12.5px}
+.calc-table th,.calc-table td{padding:7px 8px}
+.calc-table td.amount{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc-table tr.zero td{color:#9aa4a9}
+.calc-foot{font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.7}
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr;padding-top:24px}
+  .toc{display:none}
+  .article{padding:30px 22px 36px}
+  h1{font-size:30px}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .calc-grid{grid-template-columns:1fr}
+  .result-cards{grid-template-columns:1fr 1fr}
+  .two-col{grid-template-columns:1fr}
+  .checklist{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .hero{padding:38px 0 32px}
+  h1{font-size:26px}
+  .article{padding:24px 16px 30px}
+  .article h2{font-size:22px}
+  .kpi-grid{grid-template-columns:1fr}
+  .field{grid-template-columns:1fr 118px}
+}
+@media print{
+  body{background:#fff}
+  .hero{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 12px}
+  .hero .sub,.meta,.kicker{color:#333}
+  .meta b{color:#000}
+  .layout{display:block;max-width:none;padding:0}
+  .toc,.calc-actions,.calculator{display:none}
+  .article{border:none;box-shadow:none;padding:0}
+  .table-wrap{overflow:visible;border-color:#999}
+  table{font-size:10.5pt}
+  .article h2{page-break-after:avoid}
+  .case,.callout,.formula{page-break-inside:avoid}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <a class="back-home" href="/">← 返回 2019527.xyz</a>
+    <div class="kicker">江西交通事故理赔实务 · 2026—2027年度</div>
+    <h1>江西省交通事故赔偿计算指南</h1>
+    <p class="sub">十八项赔偿、2025年度标准、责任比例与保险赔付顺序，一次算清；文末附在线速算表，填入事故责任、年龄、医疗费、住院与医嘱天数，即可得到赔偿估算。</p>
+    <div class="meta">
+      <span><b>数据截至</b> 2027年1月2日</span>
+      <span><b>适用</b> 江西省各级法院一审机动车交通事故责任纠纷</span>
+      <span><b>主要依据</b> 赣高法〔2021〕51号 · 法释〔2022〕14号 · 法释〔2026〕9号</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="目录">
+    <p class="toc-title">目录</p>
+    <a href="#s1">01 先算损失，再算谁付</a>
+    <a href="#s2">02 2026—2027年适用数据</a>
+    <a href="#s3">03 十八项赔偿逐项拆解</a>
+    <a href="#s4">04 责任比例怎么折算</a>
+    <a href="#s5">05 保险赔付与非医保用药</a>
+    <a href="#s6">06 三个案例完整演算</a>
+    <a href="#s7">07 在线速算表</a>
+    <a href="#s8">08 要不要请律师</a>
+    <a href="#s9">09 时间表与证据清单</a>
+    <a href="#s10">10 常见误区</a>
+    <a href="#s11">11 法律依据汇编</a>
+    <a href="#s12">附录 分行业平均工资</a>
+  </nav>
+
+  <main class="article">
+    <p class="lead">事故赔偿不是“一口价”。同样评上十级伤残，有人拿到九万多，有人拿到二十多万，差别通常不在“关系”，而在三件事：项目有没有算全、责任比例有没有用对、交强险与商业险的顺序有没有走对。</p>
+
+    <p>江西省自2021年起对道路交通事故损害赔偿实行全省统一的裁判尺度：赔偿项目怎么算、责任比例怎么划，均参照《江西省道路交通事故损害赔偿项目计算标准（试行）》《江西省道路交通事故主要情形损害赔偿责任比例划分标准（试行）》（赣高法〔2021〕51号）。江西自2020年起试点人身损害赔偿城乡统一标准，2022年司法解释修正后全国统一，残疾赔偿金、死亡赔偿金、被扶养人生活费不再区分城镇与农村户籍；2026年6月30日起，最高人民法院《关于审理道路交通事故损害赔偿案件适用法律若干问题的解释（二）》（法释〔2026〕9号）施行，对超龄误工、多个被扶养人、“开门杀”、好意同乘、医保已支付费用等问题作出新规定。</p>
+
+    <p>这篇文章把现行规则整理成“能直接套用的公式”，并给出一个在线速算表。读者不需要懂法律术语，只要拿出事故认定书、病历和医嘱，填入责任、年龄、医疗费、住院天数、休息天数、是否营养与护理，就能看到分项金额和预计到手金额。</p>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="k-label">残疾 / 死亡赔偿金基数</div><div class="k-val">49,580<span class="k-unit">元/年</span></div><div class="k-note">2025年度江西城镇居民人均可支配收入</div></div>
+      <div class="kpi"><div class="k-label">十级伤残赔偿金</div><div class="k-val">99,160<span class="k-unit">元</span></div><div class="k-note">60岁以下、20年、10%</div></div>
+      <div class="kpi"><div class="k-label">丧葬费</div><div class="k-val">50,631.5<span class="k-unit">元</span></div><div class="k-note">在岗职工年平均工资 ÷ 2</div></div>
+      <div class="kpi"><div class="k-label">交强险有责限额合计</div><div class="k-val">19.8<span class="k-unit">万元</span></div><div class="k-note">死亡伤残18万＋医疗1.8万＋财产2千</div></div>
+    </div>
+
+    <h2 id="s1"><span class="num">SECTION 01</span>先算损失，再算谁付：赔偿总额的两步法</h2>
+    <p>交通事故赔偿分两步走，很多人只盯着第一步，结果在第二步吃亏。</p>
+    <p><strong>第一步，算“损失总额”。</strong>把医疗费、误工费、护理费、残疾赔偿金等所有项目，按江西省的标准逐项算出来，再加总。这一步只看伤情和证据，不看责任比例。</p>
+    <p><strong>第二步，算“谁来付”。</strong>先由交强险在分项限额内赔付，交强险不分责任比例；超出的部分，才按事故责任比例由商业三者险赔付；商业险不够或没投保的，由侵权人个人赔偿。剩余部分才是伤者自己承担的。</p>
+
+    <div class="flow" aria-label="赔偿计算流程">
+      <div class="flow-step"><div class="fs-n">STEP 1</div><div class="fs-t">列损失</div><div class="fs-d">医疗类＋伤残/死亡类＋财产类＋鉴定费</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="fs-n">STEP 2</div><div class="fs-t">交强险</div><div class="fs-d">分项限额内先赔，不划分责任比例</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="fs-n">STEP 3</div><div class="fs-t">按责任比例</div><div class="fs-d">超出交强险部分 × 机动车方赔偿比例</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="fs-n">STEP 4</div><div class="fs-t">商业险与侵权人</div><div class="fs-d">商业三者险限额内赔付，不足由侵权人补</div></div>
+    </div>
+
+    <div class="formula">
+      <div><code>损失总额 ＝ 医疗类 ＋ 伤残/死亡类 ＋ 财产类 ＋ 鉴定费</code></div>
+      <div><code>实际到手 ＝ 交强险赔付 ＋ 商业三者险赔付 ＋ 侵权人个人赔偿</code></div>
+      <div class="muted">注：交强险分项限额内不按责任比例打折；精神损害抚慰金通常在交强险死亡伤残限额内优先赔付。</div>
+    </div>
+
+    <div class="callout">
+      <div class="c-title">关键提醒</div>
+      起诉时主张的“赔偿总额”与最终“到手金额”是两个数。交强险足额覆盖时，责任比例甚至不影响交强险部分的赔付；只有超出交强险的损失，才会被责任比例“打折”。所以，先确保每一笔损失都算进去，再谈责任比例。
+    </div>
+
+    <h2 id="s2"><span class="num">SECTION 02</span>2026—2027年打官司，适用哪一年的数据？</h2>
+    <p>人身损害赔偿司法解释第二十二条规定：“上一年度”是指一审法庭辩论终结时的上一统计年度。残疾赔偿金、死亡赔偿金、被扶养人生活费按江西省城镇居民人均可支配收入或人均消费支出计算；丧葬费按在岗职工年平均工资计算；无固定收入的误工费按城镇私营单位分行业平均工资计算。</p>
+    <p>截至2027年1月2日，江西省统计局公布的最新完整年度数据为<strong>2025年度</strong>。2026年度居民收入数据预计2027年1月下旬起发布，2026年度平均工资通常在2027年6月发布。因此，2026年至2027年上半年的一审案件，目前仍以2025年度数据为准；新数据公布后，替换下表中的数值即可，计算公式不变。</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>表1　江西省2025年度人身损害赔偿核心数据（2026—2027年一审案件适用）</caption>
+        <thead><tr><th>数据项</th><th class="num">2025年度数值</th><th>折算 / 用途</th></tr></thead>
+        <tbody>
+          <tr><td>城镇居民人均可支配收入</td><td class="num">49,580 元/年</td><td>残疾赔偿金、死亡赔偿金基数（城乡统一）</td></tr>
+          <tr><td>城镇居民人均消费支出</td><td class="num">30,249 元/年</td><td>被扶养人生活费基数，也是年赔偿总额上限</td></tr>
+          <tr><td>城镇非私营单位就业人员年平均工资</td><td class="num">99,446 元/年</td><td>参考，日工资约272.45元</td></tr>
+          <tr><td>在岗职工年平均工资</td><td class="num">101,263 元/年</td><td>丧葬费基数：101,263÷12×6</td></tr>
+          <tr><td>丧葬费</td><td class="num">50,631.5 元</td><td>固定金额，不按责任比例打折前先计入损失</td></tr>
+          <tr><td>城镇私营单位就业人员年平均工资</td><td class="num">57,223 元/年</td><td>参考，日工资约156.78元</td></tr>
+          <tr><td>私营单位：农林牧渔业</td><td class="num">43,529 元/年</td><td>无固定收入、务农者误工费：119.26元/天</td></tr>
+          <tr><td>私营单位：居民服务、修理和其他服务业</td><td class="num">47,889 元/年</td><td>无固定收入、其他行业误工费：131.20元/天</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">数据来源：江西省统计局《江西省2025年国民经济和社会发展统计公报》《2025年江西省城镇单位就业人员年平均工资情况》。</p>
+
+    <div class="callout warn">
+      <div class="c-title">城乡已经统一，不要再被“农村户口”压价</div>
+      根据法释〔2022〕14号修正的人身损害赔偿司法解释及江西高院城乡统一试点意见，残疾赔偿金、死亡赔偿金、被扶养人生活费统一按江西省城镇居民标准计算。农村户籍的受害人，同样按49,580元/年和30,249元/年计算，不再区分“农村标准”。
+    </div>
+
+    <h2 id="s3"><span class="num">SECTION 03</span>十八项赔偿逐项拆解：公式、标准与证据</h2>
+    <p>以下项目按“医疗类—误工护理类—伤残死亡类—其他”的顺序排列。每一项都写明计算公式、2026—2027年度标准、需要准备的证据以及法律依据。读者可以对照病历和票据逐项打勾，避免漏项。</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>表2　江西省交通事故赔偿项目计算公式与法律依据</caption>
+        <thead><tr><th>赔偿项目</th><th>计算公式 / 标准</th><th>关键证据</th><th>主要依据</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. 医疗费</strong></td><td>据实计算；医保基金已支付部分不重复赔偿</td><td>发票、费用清单、病历、出院记录</td><td>民法典1179；人身损害解释6</td></tr>
+          <tr><td><strong>2. 后续治疗费、康复费、整容费</strong></td><td>医嘱或鉴定意见确定必然发生的费用，据实计算</td><td>医嘱、司法鉴定意见</td><td>人身损害解释6</td></tr>
+          <tr><td><strong>3. 住院伙食补助费</strong></td><td>住院天数 × 60元/天</td><td>住院记录、出院小结</td><td>解释10；赣高法〔2021〕51号</td></tr>
+          <tr><td><strong>4. 营养费</strong></td><td>营养期 × 30元/天；住院天数＋医嘱加强营养天数，无医嘱一般不超过30天</td><td>病历、医嘱</td><td>解释11；赣高法〔2021〕51号</td></tr>
+          <tr><td><strong>5. 误工费</strong></td><td>误工天数 × 日收入；有固定收入按实际减少；无固定收入：农林牧渔119.26元/天，其他行业131.20元/天</td><td>劳动合同、工资流水、个税、误工证明、医嘱休息</td><td>民法典1179；解释7；法释〔2026〕9号第6条</td></tr>
+          <tr><td><strong>6. 护理费</strong></td><td>住院130元/天×住院天数；出院后120元/天×护理天数；长期护理120元/天×365×年限×依赖比例</td><td>护理证明、医嘱、鉴定意见、护工发票</td><td>解释8；赣高法〔2021〕51号</td></tr>
+          <tr><td><strong>7. 交通费</strong></td><td>30元/天 ×（住院天数＋门诊次数）；异地就医据实</td><td>门诊及住院记录、交通票据</td><td>解释9；赣高法〔2021〕51号</td></tr>
+          <tr><td><strong>8. 住宿费</strong></td><td>据实；地级市≤220元/天，省会/直辖市≤320元/天</td><td>住宿发票、异地就医证明</td><td>解释10；赣高法〔2021〕51号</td></tr>
+          <tr><td><strong>9. 残疾赔偿金</strong></td><td>49,580 × 赔偿年限 × 伤残赔偿指数</td><td>伤残鉴定意见、年龄证明</td><td>民法典1179；解释12</td></tr>
+          <tr><td><strong>10. 残疾辅助器具费</strong></td><td>普通适用型价格 × 数量 × 更换次数</td><td>配置机构意见、鉴定意见、发票</td><td>解释13</td></tr>
+          <tr><td><strong>11. 死亡赔偿金</strong></td><td>49,580 × 赔偿年限</td><td>死亡证明、户籍、亲属关系证明</td><td>民法典1179；解释15</td></tr>
+          <tr><td><strong>12. 丧葬费</strong></td><td>101,263 ÷ 12 × 6 ＝ 50,631.5元</td><td>死亡证明、丧葬支出票据</td><td>解释14</td></tr>
+          <tr><td><strong>13. 被扶养人生活费</strong></td><td>30,249 × 扶养年限 ÷ 扶养人数 × 伤残赔偿指数；死亡不乘指数；年赔偿总额≤30,249元</td><td>亲属关系、无劳动能力及无生活来源证明</td><td>解释17；法释〔2026〕9号第8条</td></tr>
+          <tr><td><strong>14. 精神损害抚慰金</strong></td><td>十级5,000元起，逐级递增至一级50,000元；死亡一般≤50,000元</td><td>伤残等级、死亡后果、过错程度</td><td>民法典1183；精神损害赔偿解释5；51号文</td></tr>
+          <tr><td><strong>15. 鉴定费</strong></td><td>据实；一般由侵权人按责任比例负担</td><td>鉴定费发票</td><td>赣高法〔2021〕51号</td></tr>
+          <tr><td><strong>16. 车辆维修费等财产损失</strong></td><td>据实或按定损/鉴定意见</td><td>维修发票、清单、定损单</td><td>民法典1184；道交解释（一）</td></tr>
+          <tr><td><strong>17. 经营性车辆停运损失</strong></td><td>停运天数 × 150元/天</td><td>营运证、维修记录、停运证明</td><td>道交解释（一）第12条；51号文</td></tr>
+          <tr><td><strong>18. 处理丧葬事宜人员误工费、交通费</strong></td><td>合理费用，据实或酌定</td><td>误工证明、交通票据、亲属关系证明</td><td>民法典1179；实务</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3.1　医疗类：票据是硬通货</h3>
+    <p>医疗费以医疗机构出具的医药费、住院费等收款凭证为准，结合病历、诊断证明、费用清单确定。过度医疗、挂床、贵宾医疗、治疗陈旧性疾病等不合理费用，法院不予支持。医保基金已经支付的部分，不能再向侵权人主张，应由医保经办机构追偿（法释〔2026〕9号第十条）。</p>
+    <p>住院伙食补助费按60元/天乘住院天数，营养费按30元/天乘营养期，两项都属于交强险医疗费用赔偿限额（有责1.8万元）的赔付范围。营养期原则上按住院天数加医嘱出院后加强营养的天数确定；没有医嘱的，法院结合伤情酌定，一般不超过30天。</p>
+
+    <h3>3.2　误工费：三种算法与一个易忽略的上限</h3>
+    <p>误工费＝误工天数×日收入。误工天数原则上按住院天数加医嘱休息天数确定；构成伤残的，最长可以计算至定残日前一天。但要注意：医嘱休息届满日早于定残日的，以医嘱届满日为准，不能因为“评了残”就把误工天数无限拉长。</p>
+    <ul>
+      <li><strong>有固定收入：</strong>按实际减少的收入计算。需要劳动合同或社保证明、事故前一年工资流水、单位误工证明、个税记录。月收入8,000元，折合266.67元/天。</li>
+      <li><strong>无固定收入但能举证近三年平均收入：</strong>按最近三年平均收入计算。</li>
+      <li><strong>不能举证近三年收入：</strong>从事农业生产的，按上一年度江西省城镇私营单位农林牧渔业平均工资÷365，即43,529÷365＝119.26元/天；从事其他行业的，按居民服务、修理和其他服务业平均工资÷365，即47,889÷365＝131.20元/天。</li>
+    </ul>
+    <div class="callout">
+      <div class="c-title">新规：超过退休年龄，也可能有误工费</div>
+      法释〔2026〕9号第六条规定，被侵权人超过法定退休年龄，但有证据证明因交通事故产生误工损失的，人民法院应当支持其误工费请求。退休后仍在务工、种地、经营小店、照看孙辈并产生实际劳务损失的老人，不要主动放弃这一项。
+    </div>
+
+    <h3>3.3　护理费：住院130元/天，出院后120元/天</h3>
+    <p>护理费根据护理人员的收入状况、护理人数和护理期限确定。护理人员有收入的，参照误工费计算；没有收入或者雇佣护工的，按江西定型化标准：</p>
+    <div class="formula">
+      <div><code>住院期间护理费 ＝ 130元/天 × 住院天数</code></div>
+      <div><code>出院后短期护理费 ＝ 120元/天 × 医嘱护理天数</code></div>
+      <div><code>长期康复护理费 ＝ 120元/天 × 365天 × 护理年限 × 护理依赖比例</code></div>
+      <div class="muted">护理依赖比例：完全护理依赖100%，大部分护理依赖80%，部分护理依赖50%。长期护理需司法鉴定确定依赖程度与护理期限。</div>
+    </div>
+    <p>举例：部分护理依赖、护理期限10年，长期护理费＝120×365×10×50%＝219,000元。这是许多重伤案件中最容易被低估的一项，是否申请护理依赖鉴定，往往直接影响数万至数十万元的赔偿差距。</p>
+
+    <h3>3.4　残疾赔偿金：年龄、等级与多处伤残</h3>
+    <div class="formula">
+      <div><code>残疾赔偿金 ＝ 49,580元/年 × 赔偿年限 × 伤残赔偿指数</code></div>
+      <div class="muted">赔偿年限：60周岁以下20年；60—74周岁为80减实际年龄；75周岁以上5年。伤残赔偿指数：一级100%，二级90%，以此类推，十级10%。</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption>表3　伤残等级、赔偿指数、残疾赔偿金与精神抚慰金参考（60岁以下，20年）</caption>
+        <thead><tr><th class="center">等级</th><th class="center">赔偿指数</th><th class="num">残疾赔偿金（元）</th><th class="num">精神抚慰金参考（元）</th></tr></thead>
+        <tbody>
+          <tr><td class="center">一级</td><td class="center">100%</td><td class="num">991,600</td><td class="num">50,000</td></tr>
+          <tr><td class="center">二级</td><td class="center">90%</td><td class="num">892,440</td><td class="num">40,000</td></tr>
+          <tr><td class="center">三级</td><td class="center">80%</td><td class="num">793,280</td><td class="num">30,000</td></tr>
+          <tr><td class="center">四级</td><td class="center">70%</td><td class="num">694,120</td><td class="num">25,000</td></tr>
+          <tr><td class="center">五级</td><td class="center">60%</td><td class="num">594,960</td><td class="num">20,000</td></tr>
+          <tr><td class="center">六级</td><td class="center">50%</td><td class="num">495,800</td><td class="num">17,000</td></tr>
+          <tr><td class="center">七级</td><td class="center">40%</td><td class="num">396,640</td><td class="num">14,000</td></tr>
+          <tr><td class="center">八级</td><td class="center">30%</td><td class="num">297,480</td><td class="num">11,000</td></tr>
+          <tr><td class="center">九级</td><td class="center">20%</td><td class="num">198,320</td><td class="num">8,000</td></tr>
+          <tr><td class="center">十级</td><td class="center">10%</td><td class="num">99,160</td><td class="num">5,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>多处伤残怎么算？</strong>以最高伤残等级为基础，每增加一处伤残，按该处伤残赔偿指数的10%叠加附加指数，附加指数合计不超过10%，总指数不超过100%。例如：一处八级、一处九级、一处十级，指数为30%＋20%×10%＋10%×10%＝33%，残疾赔偿金＝49,580×20×33%＝327,228元。只按最高等级算，会少拿29,748元。</p>
+
+    <h3>3.5　死亡赔偿金与丧葬费</h3>
+    <p>60周岁以下死亡赔偿金为49,580×20＝991,600元；60—74周岁按（80－年龄）年计算；75周岁以上按5年计算，即247,900元。丧葬费固定为50,631.5元。两项合计，60岁以下死亡案件仅此两项即1,042,231.5元，尚未计入被扶养人生活费、精神抚慰金、医疗费和误工护理费用。</p>
+    <p>法释〔2026〕9号第七条还明确：受害人因事故致残后，又因其他原因在诉讼期间死亡，残疾赔偿金仍按定型化标准（即按20年或相应年限）计算，不因死亡而缩短。</p>
+
+    <h3>3.6　被扶养人生活费：多人时要算“年总额上限”</h3>
+    <div class="formula">
+      <div><code>被扶养人生活费 ＝ 30,249元/年 × 扶养年限 ÷ 扶养义务人数 × 伤残赔偿指数</code></div>
+      <div class="muted">受害人死亡的，不乘伤残赔偿指数。被扶养人为未成年人的，计算至18周岁；成年近亲属无劳动能力又无其他生活来源的，按20年计算，60周岁以上每增1岁减1年，75周岁以上按5年。</div>
+    </div>
+    <p>举例：受害人十级伤残，有一名10岁子女，夫妻二人共同扶养。扶养年限8年，被扶养人生活费＝30,249×8÷2×10%＝12,099.6元。若有多个被扶养人，先按每个被扶养人分别计算，再相加，但相加后的<strong>年赔偿总额不得超过30,249元</strong>（法释〔2026〕9号第八条）。</p>
+
+    <h3>3.7　精神损害抚慰金：按等级量化，过错酌减</h3>
+    <p>江西高院将精神抚慰金按伤残等级量化：十级5,000元、九级8,000元、八级11,000元、七级14,000元、六级17,000元、五级20,000元、四级25,000元、三级30,000元、二级40,000元、一级50,000元；死亡的，一般不超过50,000元；造成两人以上死亡的，一般不超过100,000元。</p>
+    <p>受害人负事故主要以上责任的，一般不支持精神抚慰金；受害人有过错的，根据过错程度酌减。多处伤残的，在最高等级金额基础上，附加其他伤残等级金额乘以该伤残赔偿指数，总额不超过50,000元。</p>
+
+    <h3>3.8　其他：鉴定费、财产损失与停运损失</h3>
+    <p>鉴定费按发票据实计算，通常不属于保险赔付范围，由侵权人按责任比例负担。车辆维修费按维修发票、清单或定损单计算。依法从事货物运输、旅客运输等经营性活动的车辆，因事故无法营运的合理停运损失，按150元/天计算；停运损失属于间接损失，交强险不赔，商业险通常也不赔，需要向侵权人主张。处理丧葬事宜人员的误工费、交通费，属于合理费用，实务中可另行主张，需提供相应证据。</p>
+
+    <h2 id="s4"><span class="num">SECTION 04</span>责任比例：交警的认定怎么折算成钱</h2>
+    <p>交警认定的事故责任分为全部责任、主要责任、同等责任、次要责任和无责任五种。责任比例只作用于<strong>超出交强险的部分</strong>，交强险在分项限额内不分责任比例。机动车间与机动车和非机动车、行人之间，适用不同的比例。</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>表4　江西省道路交通事故损害赔偿责任比例（超出交强险部分）</caption>
+        <thead><tr><th>事故情形</th><th class="center">全部责任</th><th class="center">主要责任</th><th class="center">同等责任</th><th class="center">次要责任</th><th class="center">无责任</th></tr></thead>
+        <tbody>
+          <tr><td>机动车之间</td><td class="center">100%</td><td class="center">70%</td><td class="center">50%</td><td class="center">30%</td><td class="center">0%</td></tr>
+          <tr><td>机动车与非机动车、行人之间</td><td class="center">100%</td><td class="center">70%—80%</td><td class="center">60%</td><td class="center">30%—40%</td><td class="center">≤10%<span class="tag">高速、快速路≤5%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>上表依据《江西省实施〈中华人民共和国道路交通安全法〉办法》第六十七条及赣高法〔2021〕51号。机动车与非机动车、行人事故中，机动车主责为70%—80%、次责为30%—40%，调解和保险理赔实务通常按80%、60%、40%、10%计算；具体个案由法院结合过错程度在区间内确定。机动车之间事故，主责70%、同责50%、次责30%是常规口径。</p>
+    <div class="callout warn">
+      <div class="c-title">同等责任不一定是“各50%”</div>
+      在机动车与非机动车、行人之间的事故中，即使交警认定“同等责任”，机动车一方也要承担60%的赔偿责任，而不是50%。这是《江西省实施办法》第六十七条的明确规定。机动车一方无责任的，仍可能承担不超过10%的赔偿责任（高速公路、城市快速路不超过5%）。
+    </div>
+
+    <h2 id="s5"><span class="num">SECTION 05</span>保险赔付顺序、非医保用药与2026年新规</h2>
+    <h3>5.1　交强险：分项限额，先赔不折扣</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>表5　机动车交通事故责任强制保险责任限额（2020年9月19日起）</caption>
+        <thead><tr><th>机动车责任</th><th class="num">医疗费用限额（元）</th><th class="num">死亡伤残限额（元）</th><th class="num">财产损失限额（元）</th></tr></thead>
+        <tbody>
+          <tr><td>有责</td><td class="num">18,000</td><td class="num">180,000</td><td class="num">2,000</td></tr>
+          <tr><td>无责</td><td class="num">1,800</td><td class="num">18,000</td><td class="num">100</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>交强险的三个分项限额互不通用：医疗费用项下包括医疗费、后续治疗费、住院伙食补助费、营养费；死亡伤残项下包括误工费、护理费、交通费、住宿费、残疾赔偿金、残疾辅助器具费、被扶养人生活费、丧葬费、死亡赔偿金、精神损害抚慰金；财产损失项下包括车辆维修费等。超出各分项限额的部分，才进入商业三者险按责任比例赔付。</p>
+
+    <h3>5.2　非医保用药：1.8万元以内不扣，超出部分最多扣10%</h3>
+    <p>医疗费未超过18,000元的，在交强险医疗费用限额内赔付，不扣除非医保用药。医疗费超过18,000元的，保险公司根据商业第三者保险合同约定主张扣除非医保用药的，可在医疗费超出18,000元部分的10%范围内扣除，该扣除部分不计入商业险赔付范围，由侵权人负担。</p>
+    <div class="formula">
+      <div><code>非医保扣减 ＝ （医疗费 － 18,000）× 责任比例 × 10%</code></div>
+      <div class="muted">举例：医疗费160,000元，机动车全责。交强险先赔18,000元；非医保扣减＝（160,000－18,000）×100%×10%＝14,200元，由侵权人负担；其余部分由商业三者险赔付。</div>
+    </div>
+    <p>保险公司主张扣除非医保用药的，应当举证证明商业险合同中有明确约定、条款已交付，并已尽提示和明确说明义务；未尽义务的，该免责条款不产生效力。投保了“附加医保外医疗费用责任险”的，按保险合同约定处理。</p>
+
+    <h3>5.3　2026年6月30日起施行的新规则</h3>
+    <p>法释〔2026〕9号共十二条，以下几条与伤者索赔直接相关：</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>条款</th><th>规则要点</th><th>对伤者的影响</th></tr></thead>
+        <tbody>
+          <tr><td>第一条</td><td>租车、借车情形，使用人承担全部责任；车主、管理人对损害发生有过错的，在过错范围内共同承担</td><td>可直接把有过错的车主、租车公司列为共同被告</td></tr>
+          <tr><td>第二条</td><td>乘车人“开门杀”属于机动车一方责任，交强险、商业三者险应赔</td><td>保险公司不能以“乘车人不是被保险人”拒赔</td></tr>
+          <tr><td>第三条</td><td>好意同乘应减轻驾驶人责任，但故意或重大过失除外；事故认定书的主责、全责不当然等于重大过失</td><td>无偿搭车受伤仍可赔，但可能被酌减</td></tr>
+          <tr><td>第四条</td><td>驾驶证超过有效期但尚未注销，保险公司不得仅以此拒赔</td><td>“驾驶证过期”不等于无证驾驶</td></tr>
+          <tr><td>第六条</td><td>超过法定退休年龄，有证据证明误工损失的，支持误工费</td><td>超龄老人可主张误工费</td></tr>
+          <tr><td>第七条</td><td>致残后诉讼期间因其他原因死亡，残疾赔偿金仍按定型化标准计算</td><td>不因死亡而缩短赔偿年限</td></tr>
+          <tr><td>第八条</td><td>多个被扶养人分别计算后相加，年赔偿总额不超过城镇居民人均消费支出</td><td>计算规则更清晰，避免“谁人多谁吃亏”</td></tr>
+          <tr><td>第九条</td><td>保险人不得仅以合同约定不承担案件受理费为由抗辩</td><td>诉讼费可由保险公司合理分担</td></tr>
+          <tr><td>第十条</td><td>医保基金、工伤保险基金已支付的医疗费，不得再向侵权人主张</td><td>避免重复受偿，由基金追偿</td></tr>
+          <tr><td>第十一条</td><td>非机动车商业三者险可合并审理</td><td>电动自行车投保了商业险的，可一并起诉保险公司</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="s6"><span class="num">SECTION 06</span>三个案例，把公式走一遍</h2>
+    <p>以下案例均为示例，金额按2025年度江西标准计算，不含未列明的项目。实际案件以证据、鉴定意见和法院认定为准。</p>
+
+    <div class="case">
+      <div class="case-head"><h4>案例一　未构成伤残：机动车全责，住院20天</h4><span class="case-tag">医疗类＋误工护理类</span></div>
+      <div class="case-body">
+        <p>35岁，骑电动车被小汽车撞伤，机动车全责。医疗费32,000元，住院20天，门诊2次，医嘱出院休息30天、加强营养15天、出院后护理15天，月工资6,000元，无伤残。</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>项目</th><th>计算</th><th class="num">金额（元）</th></tr></thead>
+          <tbody>
+            <tr><td>医疗费</td><td>据实</td><td class="num">32,000</td></tr>
+            <tr><td>住院伙食补助费</td><td>20天×60元</td><td class="num">1,200</td></tr>
+            <tr><td>营养费</td><td>（20＋15）天×30元</td><td class="num">1,050</td></tr>
+            <tr><td>误工费</td><td>（20＋30）天×200元</td><td class="num">10,000</td></tr>
+            <tr><td>护理费</td><td>20天×130元＋15天×120元</td><td class="num">4,400</td></tr>
+            <tr><td>交通费</td><td>（20＋2）×30元</td><td class="num">660</td></tr>
+            <tr class="total"><td colspan="2">损失总额</td><td class="num">49,310</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>赔付：</strong>交强险医疗项赔18,000元，死亡伤残项赔15,060元（误工＋护理＋交通）；超出医疗类16,250元由商业险按100%赔付，其中非医保扣减（32,000－18,000）×10%＝1,400元由侵权人负担。伤者到手：交强险33,060＋商业险14,850＋侵权人1,400＝<strong>49,310元</strong>。</p>
+      </div>
+      <div class="case-result"><span>损失总额</span><b>49,310元</b><span>交强险 33,060</span><span>商业险 14,850</span><span>侵权人 1,400</span></div>
+    </div>
+
+    <div class="case">
+      <div class="case-head"><h4>案例二　十级伤残：机动车主责80%，伤者次责</h4><span class="case-tag">伤残类＋被扶养人</span></div>
+      <div class="case-body">
+        <p>35岁，骑电动车与机动车相撞，机动车主责、伤者次责，机动车方承担80%。医疗费86,000元，住院45天，门诊3次，医嘱休息90天、营养30天、出院护理30天，月工资8,000元；构成十级伤残；有一名10岁子女，夫妻共同扶养；鉴定费2,000元。</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>项目</th><th>计算</th><th class="num">金额（元）</th></tr></thead>
+          <tbody>
+            <tr><td>医疗费</td><td>据实</td><td class="num">86,000</td></tr>
+            <tr><td>住院伙食补助费</td><td>45天×60元</td><td class="num">2,700</td></tr>
+            <tr><td>营养费</td><td>（45＋30）天×30元</td><td class="num">2,250</td></tr>
+            <tr><td>误工费</td><td>（45＋90）天×266.67元</td><td class="num">36,000</td></tr>
+            <tr><td>护理费</td><td>45天×130元＋30天×120元</td><td class="num">9,450</td></tr>
+            <tr><td>交通费</td><td>（45＋3）×30元</td><td class="num">1,440</td></tr>
+            <tr><td>残疾赔偿金</td><td>49,580×20年×10%</td><td class="num">99,160</td></tr>
+            <tr><td>被扶养人生活费</td><td>30,249×8年÷2人×10%</td><td class="num">12,099.6</td></tr>
+            <tr><td>精神抚慰金</td><td>十级参考</td><td class="num">5,000</td></tr>
+            <tr><td>鉴定费</td><td>据实</td><td class="num">2,000</td></tr>
+            <tr class="total"><td colspan="2">损失总额</td><td class="num">256,099.6</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>赔付：</strong>交强险医疗项18,000元、伤残项163,149.6元，合计181,149.6元；超出交强险的医疗类72,950元按80%为58,360元，扣非医保（86,000－18,000）×80%×10%＝5,440元后，商业险赔52,920元；侵权人负担非医保5,440元＋鉴定费1,600元＝7,040元。伤者到手约<strong>241,109.6元</strong>，自行承担14,990元。精神抚慰金按十级参考额5,000元计；伤者负次要责任，法院可能酌减，实际金额会相应下降。</p>
+      </div>
+      <div class="case-result"><span>损失总额</span><b>256,099.6元</b><span>预计获赔 241,109.6</span><span>侵权人 7,040</span><span>自行承担 14,990</span></div>
+    </div>
+
+    <div class="case">
+      <div class="case-head"><h4>案例三　死亡：机动车全责，商业险限额100万元</h4><span class="case-tag">死亡类＋限额不足</span></div>
+      <div class="case-body">
+        <p>40岁，机动车之间事故，对方全责。医疗费20,000元，住院10天，死亡；有一名10岁子女，夫妻共同扶养；精神抚慰金50,000元；未主张误工费。商业三者险限额100万元。</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>项目</th><th>计算</th><th class="num">金额（元）</th></tr></thead>
+          <tbody>
+            <tr><td>医疗类</td><td>医疗费20,000＋住院伙食600</td><td class="num">20,600</td></tr>
+            <tr><td>死亡赔偿金</td><td>49,580×20年</td><td class="num">991,600</td></tr>
+            <tr><td>丧葬费</td><td>101,263÷12×6</td><td class="num">50,631.5</td></tr>
+            <tr><td>被扶养人生活费</td><td>30,249×8年÷2人</td><td class="num">120,996</td></tr>
+            <tr><td>精神抚慰金</td><td>死亡参考</td><td class="num">50,000</td></tr>
+            <tr><td>护理费、交通费</td><td>10天×130元；10天×30元</td><td class="num">1,600</td></tr>
+            <tr class="total"><td colspan="2">损失总额</td><td class="num">1,235,427.5</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>赔付：</strong>交强险医疗项18,000元、伤残项180,000元，合计198,000元；超出部分医疗类2,600元、伤残类1,034,827.5元，商业险应赔1,037,227.5元，但限额100万元，实赔1,000,000元；不足的37,227.5元与非医保扣减200元由侵权人承担。伤者合计获赔<strong>1,235,427.5元</strong>。</p>
+      </div>
+      <div class="case-result"><span>损失总额</span><b>1,235,427.5元</b><span>交强险 198,000</span><span>商业险 1,000,000</span><span>侵权人 37,427.5</span></div>
+    </div>
+
+    <h2 id="s7"><span class="num">SECTION 07</span>在线速算表：填入数据，立即出结果</h2>
+    <p>下面的速算表按前述规则计算。先选择事故类型与机动车方责任，赔偿比例会自动带出（可手动修改）；再填入年龄、伤情、医疗费、住院天数、医嘱休息/营养/护理天数，以及误工收入和被扶养人情况。所有结果实时更新，无需刷新页面。</p>
+    <p class="small">说明：速算表未纳入残疾辅助器具费、处理丧葬事宜人员误工费等项目，如实际发生，可在“财产损失”或“其他”中酌情加计，或参考表2另行计算。本工具为估算，不构成法律意见。</p>
+
+    <section class="calculator" id="calculator" aria-label="交通事故赔偿速算表">
+      <div class="calc-head"><h3>江西省交通事故赔偿速算表</h3><span>数据基准：2025年度 · 2026—2027年适用</span></div>
+      <form id="calcForm" autocomplete="off">
+        <div class="calc-grid">
+          <fieldset>
+            <legend>① 事故与伤者</legend>
+            <div class="field"><label for="accType">事故类型</label><div class="input-wrap"><select id="accType"><option value="ped">机动车与非机动车、行人</option><option value="vehicle">机动车之间</option></select></div></div>
+            <div class="field"><label for="liability">机动车方责任</label><div class="input-wrap"><select id="liability"><option value="full">全部责任</option><option value="main" selected>主要责任</option><option value="equal">同等责任</option><option value="minor">次要责任</option><option value="none">无责任</option></select></div></div>
+            <div class="field"><label for="ratio">赔偿比例（可改）</label><div class="input-wrap"><input id="ratio" type="number" min="0" max="100" step="0.1" value="80"><span class="unit">%</span></div></div>
+            <div class="field"><label for="age">伤者年龄</label><div class="input-wrap"><input id="age" type="number" min="0" max="120" step="1" value="35"><span class="unit">周岁</span></div></div>
+            <div class="field"><label for="injury">伤情</label><div class="input-wrap"><select id="injury"><option value="none">未致残</option><option value="disability" selected>伤残</option><option value="death">死亡</option></select></div></div>
+            <div class="field"><label for="level">伤残等级</label><div class="input-wrap"><select id="level"><option value="0">无 / 不适用</option><option value="1">一级</option><option value="2">二级</option><option value="3">三级</option><option value="4">四级</option><option value="5">五级</option><option value="6">六级</option><option value="7">七级</option><option value="8">八级</option><option value="9">九级</option><option value="10" selected>十级</option></select></div></div>
+            <div class="field"><label for="extra">多处伤残附加指数</label><div class="input-wrap"><input id="extra" type="number" min="0" max="10" step="0.5" value="0"><span class="unit">%</span></div></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>② 医疗与住院</legend>
+            <div class="field"><label for="medical">医疗费</label><div class="input-wrap"><input id="medical" type="number" min="0" step="100" value="86000"><span class="unit">元</span></div></div>
+            <div class="field"><label for="futureMedical">后续治疗费</label><div class="input-wrap"><input id="futureMedical" type="number" min="0" step="100" value="0"><span class="unit">元</span></div></div>
+            <div class="field"><label for="hospitalDays">住院天数</label><div class="input-wrap"><input id="hospitalDays" type="number" min="0" step="1" value="45"><span class="unit">天</span></div></div>
+            <div class="field"><label for="outpatientVisits">门诊次数</label><div class="input-wrap"><input id="outpatientVisits" type="number" min="0" step="1" value="3"><span class="unit">次</span></div></div>
+            <div class="field"><label for="restDays">医嘱休息天数</label><div class="input-wrap"><input id="restDays" type="number" min="0" step="1" value="90"><span class="unit">天</span></div></div>
+            <label class="checkline"><input id="nutrition" type="checkbox" checked> 医嘱加强营养</label>
+            <div class="field"><label for="nutritionDays">出院后营养天数</label><div class="input-wrap"><input id="nutritionDays" type="number" min="0" step="1" value="30"><span class="unit">天</span></div></div>
+            <label class="checkline"><input id="nursingAfter" type="checkbox" checked> 医嘱出院后护理</label>
+            <div class="field"><label for="nursingDays">出院后护理天数</label><div class="input-wrap"><input id="nursingDays" type="number" min="0" step="1" value="30"><span class="unit">天</span></div></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>③ 误工与护理依赖</legend>
+            <div class="field"><label for="incomeType">收入类型</label><div class="input-wrap"><select id="incomeType"><option value="fixed" selected>有固定收入</option><option value="farm">农林牧渔业</option><option value="other">其他行业</option><option value="custom">自定义日收入</option></select></div></div>
+            <div class="field"><label for="monthlyIncome">月收入</label><div class="input-wrap"><input id="monthlyIncome" type="number" min="0" step="100" value="8000"><span class="unit">元/月</span></div></div>
+            <div class="field"><label for="customDaily">自定义日收入</label><div class="input-wrap"><input id="customDaily" type="number" min="0" step="10" value="0"><span class="unit">元/天</span></div></div>
+            <div class="field"><label for="lostWorkDays">误工天数</label><div class="input-wrap"><input id="lostWorkDays" type="number" min="0" step="1" value="135"><span class="unit">天</span></div></div>
+            <div class="field"><label for="dependency">护理依赖程度</label><div class="input-wrap"><select id="dependency"><option value="none" selected>无</option><option value="full">完全护理依赖</option><option value="most">大部分护理依赖</option><option value="partial">部分护理依赖</option></select></div></div>
+            <div class="field"><label for="depYears">长期护理年限</label><div class="input-wrap"><input id="depYears" type="number" min="0" step="1" value="0" disabled><span class="unit">年</span></div></div>
+            <div class="field"><label for="mental">精神抚慰金</label><div class="input-wrap"><input id="mental" type="number" min="0" step="500" value="" placeholder="留空＝自动"><span class="unit">元</span></div></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>④ 被扶养人、其他与保险</legend>
+            <div class="field"><label for="dep1Years">被扶养人1 扶养年限</label><div class="input-wrap"><input id="dep1Years" type="number" min="0" step="1" value="8"><span class="unit">年</span></div></div>
+            <div class="field"><label for="dep1Persons">被扶养人1 扶养人数</label><div class="input-wrap"><input id="dep1Persons" type="number" min="1" step="1" value="2"><span class="unit">人</span></div></div>
+            <div class="field"><label for="dep2Years">被扶养人2 扶养年限</label><div class="input-wrap"><input id="dep2Years" type="number" min="0" step="1" value="0"><span class="unit">年</span></div></div>
+            <div class="field"><label for="dep2Persons">被扶养人2 扶养人数</label><div class="input-wrap"><input id="dep2Persons" type="number" min="1" step="1" value="1"><span class="unit">人</span></div></div>
+            <div class="field"><label for="dep3Years">被扶养人3 扶养年限</label><div class="input-wrap"><input id="dep3Years" type="number" min="0" step="1" value="0"><span class="unit">年</span></div></div>
+            <div class="field"><label for="dep3Persons">被扶养人3 扶养人数</label><div class="input-wrap"><input id="dep3Persons" type="number" min="1" step="1" value="1"><span class="unit">人</span></div></div>
+            <div class="field"><label for="appraisalFee">鉴定费</label><div class="input-wrap"><input id="appraisalFee" type="number" min="0" step="100" value="2000"><span class="unit">元</span></div></div>
+            <div class="field"><label for="propertyLoss">财产损失</label><div class="input-wrap"><input id="propertyLoss" type="number" min="0" step="100" value="0"><span class="unit">元</span></div></div>
+            <div class="field"><label for="stopLossDays">停运天数</label><div class="input-wrap"><input id="stopLossDays" type="number" min="0" step="1" value="0"><span class="unit">天</span></div></div>
+            <div class="field"><label for="extraTransport">异地交通费</label><div class="input-wrap"><input id="extraTransport" type="number" min="0" step="50" value="0"><span class="unit">元</span></div></div>
+            <div class="field"><label for="lodging">住宿费</label><div class="input-wrap"><input id="lodging" type="number" min="0" step="50" value="0"><span class="unit">元</span></div></div>
+            <div class="field"><label for="commercialLimit">商业三者险限额</label><div class="input-wrap"><input id="commercialLimit" type="number" min="0" step="10000" value="1000000"><span class="unit">元</span></div></div>
+            <label class="checkline"><input id="hasCommercial" type="checkbox" checked> 已投保商业三者险</label>
+            <label class="checkline"><input id="hasCompulsory" type="checkbox" checked> 已投保交强险</label>
+            <label class="checkline"><input id="deductNonMed" type="checkbox" checked> 保险公司主张扣除非医保用药</label>
+          </fieldset>
+        </div>
+      </form>
+      <div class="calc-actions">
+        <button type="button" id="resetBtn">恢复示例数据</button>
+        <span class="hint">修改任一数值，结果实时更新。示例为十级伤残、机动车主责80%。</span>
+      </div>
+      <div class="calc-results" id="calcResults" aria-live="polite">
+        <div class="result-cards">
+          <div class="rc primary"><span class="rc-label">损失总额</span><strong id="totalLoss">—</strong></div>
+          <div class="rc"><span class="rc-label">预计获赔</span><strong id="received">—</strong></div>
+          <div class="rc amber"><span class="rc-label">侵权人个人承担</span><strong id="tortfeasor">—</strong></div>
+          <div class="rc"><span class="rc-label">伤者自行承担</span><strong id="selfBorne">—</strong></div>
+        </div>
+        <p class="ratio-note" id="ratioNote"></p>
+        <div class="stack-bar" id="stackBar" aria-hidden="true"></div>
+        <div class="stack-legend" id="stackLegend"></div>
+        <h4>分项明细</h4>
+        <div class="table-wrap"><table class="calc-table">
+          <thead><tr><th>赔偿项目</th><th class="amount">金额（元）</th><th>计算说明</th></tr></thead>
+          <tbody id="itemsBody"></tbody>
+        </table></div>
+        <h4>赔付结构</h4>
+        <div class="table-wrap"><table class="calc-table">
+          <thead><tr><th>赔付项目</th><th class="amount">金额（元）</th><th>说明</th></tr></thead>
+          <tbody id="insuranceBody"></tbody>
+        </table></div>
+        <p class="calc-foot" id="calcFoot"></p>
+      </div>
+    </section>
+
+    <h2 id="s8"><span class="num">SECTION 08</span>要不要请律师：先算清“增量”与“成本”</h2>
+    <p>是否委托律师，不是“金额大就请、金额小就不请”，而是比较：律师能带来的赔偿增量，是否明显大于律师费、鉴定费、诉讼费和时间成本。</p>
+    <h3>8.1　可以先自行处理的情形</h3>
+    <ul>
+      <li>未构成伤残，医疗费、误工、护理等项目清楚，票据齐全；</li>
+      <li>对方全责或主责，责任认定没有争议；</li>
+      <li>对方投保交强险和足额商业三者险，保险公司愿意按标准理赔；</li>
+      <li>争议金额不大（例如一万元以内），双方对项目分歧较小。</li>
+    </ul>
+    <h3>8.2　建议委托律师的情形</h3>
+    <ul>
+      <li>可能构成伤残、多处伤残，或伤残等级有争议；</li>
+      <li>交警责任认定明显不利，需要在复核或诉讼中争取；</li>
+      <li>保险公司以“农村户口”“超过退休年龄”“驾驶证过期”“非医保用药”“基础疾病参与度”等理由压低赔偿；</li>
+      <li>肇事车辆仅投保交强险，或商业险限额不足、肇事者赔偿能力存疑；</li>
+      <li>涉及死亡、重伤、长期护理依赖、多个被扶养人；</li>
+      <li>多车事故、开门杀、租车借车、好意同乘、非机动车商业险等复杂主体；</li>
+      <li>伤者本身负事故同等责任以上，需要精确核对过错与比例。</li>
+    </ul>
+    <h3>8.3　诉讼成本速算</h3>
+    <p>案件受理费按诉讼标的额分段累计交纳，适用简易程序或调解结案的减半交纳：</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="num">标的额（元）</th><th>受理费速算</th><th>举例</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1万以下</td><td>每件50元</td><td>标的8,000元，受理费50元</td></tr>
+          <tr><td class="num">1万—10万</td><td>标的×2.5%－200</td><td>标的5万元，受理费1,050元</td></tr>
+          <tr><td class="num">10万—20万</td><td>标的×2%＋300</td><td>标的15万元，受理费3,300元</td></tr>
+          <tr><td class="num">20万—50万</td><td>标的×1.5%＋1,300</td><td>标的25万元，受理费5,050元</td></tr>
+          <tr><td class="num">50万—100万</td><td>标的×1%＋3,800</td><td>标的60万元，受理费9,800元</td></tr>
+          <tr><td class="num">100万—200万</td><td>标的×0.9%＋4,800</td><td>标的120万元，受理费15,600元</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">以上为《诉讼费用交纳办法》第十三条的财产案件标准，简易程序、调解结案减半；最终由法院根据胜败诉情况及各方对诉讼标的的利害关系决定分担。</p>
+    <p>鉴定费按鉴定机构收费标准另行支付，伤残等级鉴定加“三期”鉴定通常在数千元；律师费一般由委托人自行承担，不能转嫁给对方，风险代理收费最高不得超过标的额的30%，具体比例与律师事务所协商。把“可能多争取的金额”与“律师费＋鉴定费＋诉讼费＋时间”放在同一张纸上比较，再决定是否起诉或委托，比凭感觉可靠。</p>
+
+    <h2 id="s9"><span class="num">SECTION 09</span>时间表与证据清单</h2>
+    <h3>9.1　关键时间节点</h3>
+    <ul>
+      <li><strong>事故当场：</strong>拍照、录像，报警，记录对方车牌、驾驶证、行驶证、保险单；有人受伤立即就医，不要私了后离开。</li>
+      <li><strong>收到事故认定书之日起3日内：</strong>对认定不服的，向上一级公安机关交通管理部门书面申请复核。</li>
+      <li><strong>治疗期间：</strong>保留全部病历、费用清单、发票；让医生在出院记录中写明休息天数、营养天数、护理天数与后续治疗建议。</li>
+      <li><strong>治疗终结或伤情稳定后：</strong>申请伤残鉴定及“三期”鉴定。一般骨折类伤后3—6个月，神经损伤6—12个月，具体遵医嘱，以《人体损伤致残程度分级》4.2条“治疗终结或临床治疗效果稳定”为准。</li>
+      <li><strong>诉讼时效3年：</strong>自知道或应当知道权利受到损害以及义务人之日起计算。后续治疗费可在实际发生后另行主张。</li>
+      <li><strong>管辖：</strong>向侵权行为地或者被告住所地人民法院起诉；多被告的，可选择其中一名被告住所地法院。</li>
+    </ul>
+    <h3>9.2　证据清单</h3>
+    <ul class="checklist">
+      <li>道路交通事故认定书、复核结论</li>
+      <li>驾驶证、行驶证、保险单复印件</li>
+      <li>门诊病历、住院病历、出院记录</li>
+      <li>医嘱（休息、营养、护理、后续治疗）</li>
+      <li>医疗费发票、费用清单、外购药处方</li>
+      <li>劳动合同、工资流水、个税记录、误工证明</li>
+      <li>护理人员收入证明或护工发票</li>
+      <li>伤残鉴定意见书、三期鉴定意见书</li>
+      <li>鉴定费、交通费、住宿费发票</li>
+      <li>亲属关系证明、被扶养人无劳动能力证明</li>
+      <li>车辆维修发票、定损单、营运证</li>
+      <li>死亡证明、户籍注销证明、被扶养人证明</li>
+    </ul>
+
+    <h2 id="s10"><span class="num">SECTION 10</span>十个常见误区，逐条纠正</h2>
+    <div class="qa"><div class="q">1. 农村户口只能按农村标准赔？</div><p class="a">错。江西已实行城乡统一标准，残疾赔偿金、死亡赔偿金、被扶养人生活费均按城镇居民标准计算。</p></div>
+    <div class="qa"><div class="q">2. 超过60岁就没有误工费？</div><p class="a">错。法释〔2026〕9号第六条明确，超过法定退休年龄但有证据证明实际误工损失的，应支持误工费。关键是提供劳动收入及减少的证明。</p></div>
+    <div class="qa"><div class="q">3. 医嘱休息多少天，误工费就只算多少天？</div><p class="a">不一定。构成伤残的，误工时间最长可计算至定残日前一天；但医嘱休息届满日早于定残日的，以医嘱届满日为准。</p></div>
+    <div class="qa"><div class="q">4. 同等责任就是各赔50%？</div><p class="a">机动车之间同责通常各50%；机动车与非机动车、行人之间，机动车同责承担60%，不是50%。</p></div>
+    <div class="qa"><div class="q">5. 交强险也要按责任比例打折？</div><p class="a">错。交强险在分项限额内先行赔付，不划分事故责任比例；超出部分才按责任比例。</p></div>
+    <div class="qa"><div class="q">6. 医保报销过的医疗费还能再向对方要？</div><p class="a">不能。医保基金、工伤保险基金已支付的医疗费不得再向侵权人主张，由基金追偿（法释〔2026〕9号第十条）。</p></div>
+    <div class="qa"><div class="q">7. 非医保用药一律不赔？</div><p class="a">不是。医疗费未超过18,000元的，交强险医疗限额内不扣非医保；超过部分，保险公司最多按超出部分的10%扣除，且需证明免责条款已提示说明；扣除部分由侵权人负担。</p></div>
+    <div class="qa"><div class="q">8. 多处伤残只按最高等级算？</div><p class="a">错。每增加一处伤残，按该处伤残指数的10%叠加附加指数，总额不超过100%。</p></div>
+    <div class="qa"><div class="q">9. 没构成伤残就没有精神抚慰金？</div><p class="a">江西标准主要对伤残、死亡量化支持。未构成伤残的，一般不支持精神抚慰金，特殊严重后果的由法院酌定。</p></div>
+    <div class="qa"><div class="q">10. 签了保险公司的“一次性了结协议”还能反悔？</div><p class="a">难度较大。若后续出现新的伤情、后续治疗费或伤残等级变化，需证明协议存在重大误解、显失公平或对方欺诈；签字前最好先按标准算一遍，或咨询专业人士。</p></div>
+
+    <h2 id="s11"><span class="num">SECTION 11</span>法律依据汇编</h2>
+    <ol class="legal-list">
+      <li>《中华人民共和国民法典》第一千一百七十九条、第一千一百八十三条、第一千一百八十四条、第一千一百七十三条、第一千二百零八条、第一千二百一十三条、第一千一百八十八条、第一千二百一十七条。</li>
+      <li>《中华人民共和国道路交通安全法》第七十六条。</li>
+      <li>《最高人民法院关于审理人身损害赔偿案件适用法律若干问题的解释》（法释〔2022〕14号修正）第六条至第十七条、第二十二条。</li>
+      <li>《最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释》（法释〔2020〕17号修正）第十二条。</li>
+      <li>《最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释（二）》（法释〔2026〕9号，自2026年6月30日起施行）第一条至第十二条。</li>
+      <li>《最高人民法院关于确定民事侵权精神损害赔偿责任若干问题的解释》（2020年修正）第五条。</li>
+      <li>《江西省实施〈中华人民共和国道路交通安全法〉办法》第六十六条、第六十七条、第六十八条。</li>
+      <li>《江西省高级人民法院关于开展人身损害赔偿标准城乡统一试点工作的意见》（赣高法〔2020〕45号）。</li>
+      <li>《江西省高级人民法院关于印发〈江西省道路交通事故损害赔偿项目计算标准（试行）〉〈江西省道路交通事故主要情形损害赔偿责任比例划分标准（试行）〉的通知》（赣高法〔2021〕51号）。</li>
+      <li>《机动车交通事故责任强制保险条例》第二十一条、第二十三条；中国银保监会《关于调整交强险责任限额和费率浮动系数的公告》（2020年9月19日起施行）。</li>
+      <li>《人体损伤致残程度分级》4.2条（鉴定时机）；《诉讼费用交纳办法》第十三条。</li>
+    </ol>
+
+    <h2 id="s12" class="appendix"><span class="num">APPENDIX</span>附录　江西省2025年度分行业平均工资</h2>
+    <p class="small">数据来源：江西省统计局《2025年江西省城镇单位就业人员年平均工资情况》（2026年6月发布）。单位：元/年。表中“就业人员”与“在岗职工”均为年平均工资。</p>
+    <div class="two-col">
+      <div class="table-wrap"><table>
+        <caption>城镇非私营单位</caption>
+        <thead><tr><th>行业</th><th class="num">就业人员</th><th class="num">在岗职工</th></tr></thead>
+        <tbody>
+          <tr><td>合计</td><td class="num">99,446</td><td class="num">101,263</td></tr>
+          <tr><td>农林牧渔业</td><td class="num">68,151</td><td class="num">69,207</td></tr>
+          <tr><td>采矿业</td><td class="num">98,499</td><td class="num">98,871</td></tr>
+          <tr><td>制造业</td><td class="num">83,041</td><td class="num">83,225</td></tr>
+          <tr><td>电力、热力、燃气及水生产和供应业</td><td class="num">103,661</td><td class="num">104,023</td></tr>
+          <tr><td>建筑业</td><td class="num">71,544</td><td class="num">72,358</td></tr>
+          <tr><td>批发和零售业</td><td class="num">91,507</td><td class="num">92,268</td></tr>
+          <tr><td>交通运输、仓储和邮政业</td><td class="num">118,626</td><td class="num">119,740</td></tr>
+          <tr><td>住宿和餐饮业</td><td class="num">51,920</td><td class="num">52,947</td></tr>
+          <tr><td>信息传输、软件和信息技术服务业</td><td class="num">126,067</td><td class="num">127,334</td></tr>
+          <tr><td>金融业</td><td class="num">149,258</td><td class="num">169,517</td></tr>
+          <tr><td>房地产业</td><td class="num">73,462</td><td class="num">74,518</td></tr>
+          <tr><td>租赁和商务服务业</td><td class="num">75,480</td><td class="num">75,391</td></tr>
+          <tr><td>科学研究和技术服务业</td><td class="num">127,945</td><td class="num">130,918</td></tr>
+          <tr><td>水利、环境和公共设施管理业</td><td class="num">47,987</td><td class="num">49,209</td></tr>
+          <tr><td>居民服务、修理和其他服务业</td><td class="num">45,097</td><td class="num">45,327</td></tr>
+          <tr><td>教育</td><td class="num">114,649</td><td class="num">116,605</td></tr>
+          <tr><td>卫生和社会工作</td><td class="num">125,280</td><td class="num">126,838</td></tr>
+          <tr><td>文化、体育和娱乐业</td><td class="num">96,590</td><td class="num">101,746</td></tr>
+          <tr><td>公共管理、社会保障和社会组织</td><td class="num">110,378</td><td class="num">112,846</td></tr>
+        </tbody>
+      </table></div>
+      <div class="table-wrap"><table>
+        <caption>城镇私营单位</caption>
+        <thead><tr><th>行业</th><th class="num">2025年</th></tr></thead>
+        <tbody>
+          <tr><td>合计</td><td class="num">57,223</td></tr>
+          <tr><td>农林牧渔业</td><td class="num">43,529</td></tr>
+          <tr><td>采矿业</td><td class="num">67,954</td></tr>
+          <tr><td>制造业</td><td class="num">62,533</td></tr>
+          <tr><td>电力、热力、燃气及水生产和供应业</td><td class="num">61,022</td></tr>
+          <tr><td>建筑业</td><td class="num">58,748</td></tr>
+          <tr><td>批发和零售业</td><td class="num">53,851</td></tr>
+          <tr><td>交通运输、仓储和邮政业</td><td class="num">60,572</td></tr>
+          <tr><td>住宿和餐饮业</td><td class="num">48,079</td></tr>
+          <tr><td>信息传输、软件和信息技术服务业</td><td class="num">66,208</td></tr>
+          <tr><td>金融业</td><td class="num">71,351</td></tr>
+          <tr><td>房地产业</td><td class="num">44,977</td></tr>
+          <tr><td>租赁和商务服务业</td><td class="num">47,329</td></tr>
+          <tr><td>科学研究和技术服务业</td><td class="num">56,525</td></tr>
+          <tr><td>水利、环境和公共设施管理业</td><td class="num">36,992</td></tr>
+          <tr><td>居民服务、修理和其他服务业</td><td class="num">47,889</td></tr>
+          <tr><td>教育</td><td class="num">53,471</td></tr>
+          <tr><td>卫生和社会工作</td><td class="num">61,192</td></tr>
+          <tr><td>文化、体育和娱乐业</td><td class="num">48,494</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="callout warn" style="margin-top:26px">
+      <div class="c-title">数据更新与免责声明</div>
+      本文数据截至2027年1月2日，采用江西省统计局公布的2025年度统计数据。2026年度居民收入数据预计2027年1月下旬起发布，平均工资数据预计2027年6月发布；新数据公布后，请替换文中数值并重新计算。本文及速算表为一般性参考，不构成法律意见；具体案件应结合事故认定书、病历、医嘱、鉴定意见和保险合同，由执业律师或承办法院认定。
+    </div>
+  </main>
+</div>
+
+<script>
+/* 江西省道路交通事故损害赔偿计算核心（2026—2027年度，2025年统计数据）
+ * 纯函数，可同时在浏览器与 Node 中运行。
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.JXCalc = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var P = {
+    disposal: 49580,      // 城镇居民人均可支配收入
+    consumption: 30249,   // 城镇居民人均消费支出
+    nonPrivate: 99446,    // 城镇非私营单位就业人员年平均工资
+    onPost: 101263,       // 在岗职工年平均工资
+    privateAvg: 57223,    // 城镇私营单位就业人员年平均工资
+    privateFarm: 43529,   // 私营：农林牧渔业
+    privateService: 47889,// 私营：居民服务、修理和其他服务业
+    funeral: 50631.5,     // 丧葬费
+    hospitalNursing: 130,
+    afterNursing: 120,
+    hospitalFood: 60,
+    nutrition: 30,
+    transport: 30,
+    lodgingCity: 220,
+    lodgingCapital: 320,
+    stopLoss: 150,
+    mental: { 1: 50000, 2: 40000, 3: 30000, 4: 25000, 5: 20000, 6: 17000, 7: 14000, 8: 11000, 9: 8000, 10: 5000 },
+    limits: { med: 18000, dis: 180000, prop: 2000, nMed: 1800, nDis: 18000, nProp: 100 },
+    nonMedRate: 0.10
+  };
+
+  var RATIO = {
+    vehicle: { full: 1, main: 0.7, equal: 0.5, minor: 0.3, none: 0 },
+    ped: { full: 1, main: 0.8, equal: 0.6, minor: 0.4, none: 0.1 }
+  };
+
+  function num(v, d) {
+    var n = typeof v === 'number' ? v : parseFloat(v);
+    return isFinite(n) ? n : (d || 0);
+  }
+  function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+  function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }
+
+  function defaultRatio(accidentType, liability) {
+    var table = accidentType === 'vehicle' ? RATIO.vehicle : RATIO.ped;
+    return table[liability] !== undefined ? table[liability] : 1;
+  }
+
+  function compensationYears(age) {
+    age = num(age, 0);
+    if (age <= 60) return 20;
+    if (age < 75) return 80 - age;
+    return 5;
+  }
+
+  function disabilityIndex(level, extra) {
+    level = num(level, 0);
+    if (level < 1 || level > 10) return 0;
+    return clamp((11 - level) / 10 + num(extra, 0), 0, 1);
+  }
+
+  function dailyIncome(input) {
+    var type = input.incomeType || 'fixed';
+    if (type === 'farm') return P.privateFarm / 365;
+    if (type === 'other') return P.privateService / 365;
+    if (type === 'custom') return num(input.customDaily, 0);
+    return num(input.monthlyIncome, 0) / 30;
+  }
+
+  function compute(raw) {
+    var input = raw || {};
+    var accidentType = input.accidentType || 'ped';
+    var liability = input.liability || 'full';
+    var ratio = input.ratio === '' || input.ratio === undefined || input.ratio === null
+      ? defaultRatio(accidentType, liability)
+      : clamp(num(input.ratio, defaultRatio(accidentType, liability)), 0, 1);
+
+    var age = num(input.age, 30);
+    var injury = input.injury || 'none';
+    var level = num(input.disabilityLevel, 0);
+    var idx = injury === 'disability' ? disabilityIndex(level, input.extraIndex) : 0;
+    var years = compensationYears(age);
+
+    var medical = Math.max(0, num(input.medical, 0));
+    var futureMedical = Math.max(0, num(input.futureMedical, 0));
+    var hospitalDays = Math.max(0, num(input.hospitalDays, 0));
+    var outpatientVisits = Math.max(0, num(input.outpatientVisits, 0));
+    var restDays = Math.max(0, num(input.restDays, 0));
+
+    var hospitalFood = hospitalDays * P.hospitalFood;
+
+    var nutritionDays = 0;
+    var nutritionFee = 0;
+    if (input.nutrition) {
+      nutritionDays = hospitalDays + Math.max(0, num(input.nutritionDays, 0));
+      nutritionFee = nutritionDays * P.nutrition;
+    }
+
+    var lostWorkDays = (input.lostWorkDays === '' || input.lostWorkDays === undefined || input.lostWorkDays === null)
+      ? hospitalDays + restDays
+      : Math.max(0, num(input.lostWorkDays, 0));
+    var daily = dailyIncome(input);
+    var lostWork = lostWorkDays * daily;
+
+    var nursingDaysAfter = 0;
+    var nursingAfterFee = 0;
+    if (input.nursingAfter) {
+      nursingDaysAfter = Math.max(0, num(input.nursingDays, 0));
+      nursingAfterFee = nursingDaysAfter * P.afterNursing;
+    }
+    var dependency = input.nursingDependency || 'none';
+    var depCoef = dependency === 'full' ? 1 : dependency === 'most' ? 0.8 : dependency === 'partial' ? 0.5 : 0;
+    var depYears = Math.max(0, num(input.dependencyYears, 0));
+    var longTermNursing = depCoef > 0 && depYears > 0 ? P.afterNursing * 365 * depYears * depCoef : 0;
+    var nursing = hospitalDays * P.hospitalNursing + nursingAfterFee + longTermNursing;
+
+    var transport = P.transport * (hospitalDays + outpatientVisits) + Math.max(0, num(input.extraTransport, 0));
+    var lodging = Math.max(0, num(input.lodging, 0));
+
+    var disabilityComp = injury === 'disability' ? P.disposal * years * idx : 0;
+    var deathComp = injury === 'death' ? P.disposal * years : 0;
+    var funeral = injury === 'death' ? P.funeral : 0;
+
+    // 被扶养人生活费
+    var deps = Array.isArray(input.dependents) ? input.dependents : [];
+    var depSum = 0, maxDepYears = 0, depFactor = 0;
+    for (var i = 0; i < deps.length; i++) {
+      var d = deps[i] || {};
+      var dy = Math.max(0, num(d.years, 0));
+      var dn = Math.max(1, Math.floor(num(d.persons, 1)));
+      if (dy > 0) {
+        depSum += P.consumption * dy / dn;
+        if (dy > maxDepYears) maxDepYears = dy;
+        depFactor += 1 / dn;
+      }
+    }
+    var depMultiplier = injury === 'disability' ? idx : (injury === 'death' ? 1 : 0);
+    var dependentLiving = 0;
+    if (depMultiplier > 0 && depSum > 0) {
+      dependentLiving = Math.min(depSum * depMultiplier, P.consumption * maxDepYears * depMultiplier);
+    }
+
+    // 精神损害抚慰金
+    var autoMental = 0;
+    if (injury === 'death') autoMental = 50000;
+    else if (injury === 'disability' && level >= 1 && level <= 10) autoMental = P.mental[level];
+    // 伤者负主要以上责任（机动车方次责/无责）一般不支持
+    if (liability === 'minor' || liability === 'none') autoMental = 0;
+    var mental = (input.mental === '' || input.mental === undefined || input.mental === null) ? autoMental : Math.max(0, num(input.mental, 0));
+
+    var appraisalFee = Math.max(0, num(input.appraisalFee, 0));
+    var propertyLoss = Math.max(0, num(input.propertyLoss, 0));
+    var stopLossDays = Math.max(0, num(input.stopLossDays, 0));
+    var stopLoss = stopLossDays * P.stopLoss;
+
+    var medicalCategory = medical + futureMedical + hospitalFood + nutritionFee;
+    var disabilityCategory = lostWork + nursing + transport + lodging + disabilityComp + dependentLiving + mental + deathComp + funeral;
+    // 停运损失属于间接损失，交强险与商业三者险通常不予赔付，由侵权人按责任比例承担
+    var propertyCategory = propertyLoss;
+    var total = medicalCategory + disabilityCategory + propertyCategory + stopLoss + appraisalFee;
+
+    // 交强险（有责/无责限额；不分责任比例）
+    var noFault = liability === 'none';
+    var limitMed = noFault ? P.limits.nMed : P.limits.med;
+    var limitDis = noFault ? P.limits.nDis : P.limits.dis;
+    var limitProp = noFault ? P.limits.nProp : P.limits.prop;
+
+    var cMed = Math.min(medicalCategory, limitMed);
+    var cDis = Math.min(disabilityCategory, limitDis);
+    var cProp = Math.min(propertyCategory, limitProp);
+    var cDue = cMed + cDis + cProp;
+    var hasCompulsory = input.hasCompulsory !== false;
+    var cPaid = hasCompulsory ? cDue : 0;
+
+    var exMed = Math.max(0, medicalCategory - cMed);
+    var exDis = Math.max(0, disabilityCategory - cDis);
+    var exProp = Math.max(0, propertyCategory - cProp);
+
+    var hasCommercial = input.hasCommercial !== false;
+    var commercialLimit = Math.max(0, num(input.commercialLimit, 1000000));
+    var deductNonMed = input.deductNonMed !== false;
+    var nonMedDeduct = (hasCommercial && deductNonMed)
+      ? Math.max(0, medical - limitMed) * ratio * P.nonMedRate
+      : 0;
+
+    var commMedDue = hasCommercial ? Math.max(0, exMed * ratio - nonMedDeduct) : 0;
+    var commDisDue = hasCommercial ? exDis * ratio : 0;
+    var commPropDue = hasCommercial ? exProp * ratio : 0;
+    var commercialDue = commMedDue + commDisDue + commPropDue;
+    var commercialPaid = hasCommercial ? Math.min(commercialLimit, commercialDue) : 0;
+    var commercialShortfall = Math.max(0, commercialDue - commercialPaid);
+
+    var uninsuredCommercial = hasCommercial ? 0 : (exMed + exDis + exProp) * ratio;
+    var uninsuredCompulsory = hasCompulsory ? 0 : cDue;
+    var appraisalBorne = appraisalFee * ratio;
+    var stopLossBorne = stopLoss * ratio;
+
+    var tortfeasor = nonMedDeduct + commercialShortfall + uninsuredCommercial + uninsuredCompulsory + appraisalBorne + stopLossBorne;
+    var received = cPaid + commercialPaid + tortfeasor;
+    var selfBorne = Math.max(0, total - received);
+
+    var items = [
+      { key: 'medical', name: '医疗费', amount: medical, note: '据实计算（以票据、费用清单为准）' },
+      { key: 'futureMedical', name: '后续治疗费、康复费、整容费', amount: futureMedical, note: '医嘱或鉴定意见确定必然发生的费用' },
+      { key: 'hospitalFood', name: '住院伙食补助费', amount: hospitalFood, note: hospitalDays + '天 × 60元/天' },
+      { key: 'nutrition', name: '营养费', amount: nutritionFee, note: input.nutrition ? (nutritionDays + '天 × 30元/天') : '未主张（无医嘱加强营养）' },
+      { key: 'lostWork', name: '误工费', amount: lostWork, note: lostWorkDays + '天 × ' + round2(daily) + '元/天' },
+      { key: 'nursing', name: '护理费', amount: nursing, note: hospitalDays + '天×130元 + 出院护理' + nursingDaysAfter + '天×120元' + (longTermNursing > 0 ? ' + 长期护理' : '') },
+      { key: 'transport', name: '交通费', amount: transport, note: '30元 ×（住院' + hospitalDays + '天 + 门诊' + outpatientVisits + '次）+ 异地交通' },
+      { key: 'lodging', name: '住宿费', amount: lodging, note: '据实计算，地级市≤220元/天、省会≤320元/天' },
+      { key: 'disabilityComp', name: '残疾赔偿金', amount: disabilityComp, note: injury === 'disability' ? ('49580 × ' + years + '年 × ' + round2(idx * 100) + '%') : '未构成伤残' },
+      { key: 'dependentLiving', name: '被扶养人生活费', amount: dependentLiving, note: dependentLiving > 0 ? ('30249 × 年限 ÷ 扶养人数 × ' + round2(depMultiplier * 100) + '%') : '无' },
+      { key: 'mental', name: '精神损害抚慰金', amount: mental, note: '按伤残等级量化，受害人过错可酌减' },
+      { key: 'deathComp', name: '死亡赔偿金', amount: deathComp, note: injury === 'death' ? ('49580 × ' + years + '年') : '未死亡' },
+      { key: 'funeral', name: '丧葬费', amount: funeral, note: injury === 'death' ? '101263 ÷ 12 × 6 = 50631.5' : '未死亡' },
+      { key: 'appraisalFee', name: '鉴定费', amount: appraisalFee, note: '据实计算，通常由侵权人按责任比例负担' },
+      { key: 'propertyLoss', name: '财产损失（车辆维修等）', amount: propertyLoss, note: '据实或按定损/鉴定' },
+      { key: 'stopLoss', name: '经营性车辆停运损失', amount: stopLoss, note: stopLossDays ? (stopLossDays + '天 × 150元/天') : '无' }
+    ];
+
+    return {
+      params: P,
+      ratio: ratio,
+      years: years,
+      disabilityIndex: idx,
+      dailyIncome: daily,
+      lostWorkDays: lostWorkDays,
+      nutritionDays: nutritionDays,
+      items: items,
+      medicalCategory: medicalCategory,
+      disabilityCategory: disabilityCategory,
+      propertyCategory: propertyCategory,
+      appraisalFee: appraisalFee,
+      total: total,
+      limitsApplied: { med: limitMed, dis: limitDis, prop: limitProp },
+      insurance: {
+        compulsoryMedical: cMed,
+        compulsoryDisability: cDis,
+        compulsoryProperty: cProp,
+        compulsoryDue: cDue,
+        compulsoryPaid: cPaid,
+        excessMedical: exMed,
+        excessDisability: exDis,
+        excessProperty: exProp,
+        nonMedDeduct: nonMedDeduct,
+        commercialMedical: commMedDue,
+        commercialDisability: commDisDue,
+        commercialProperty: commPropDue,
+        commercialDue: commercialDue,
+        commercialPaid: commercialPaid,
+        commercialShortfall: commercialShortfall,
+        uninsuredCommercial: uninsuredCommercial,
+        uninsuredCompulsory: uninsuredCompulsory,
+        appraisalBorne: appraisalBorne,
+        stopLossBorne: stopLossBorne,
+        tortfeasor: tortfeasor,
+        received: received,
+        selfBorne: selfBorne
+      }
+    };
+  }
+
+  return { compute: compute, defaultRatio: defaultRatio, compensationYears: compensationYears, disabilityIndex: disabilityIndex, P: P };
+});
+
+</script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(n){
+    n = Number(n) || 0;
+    return "¥" + n.toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  };
+  var fmtPct = function(n){ return (n * 100).toFixed(1) + "%"; };
+  var esc = function(s){ return String(s).replace(/[&<>]/g, function(c){ return c === "&" ? "&amp;" : c === "<" ? "&lt;" : "&gt;"; }); };
+
+  var defaults = {
+    accType: "ped", liability: "main", ratio: "80", age: "35", injury: "disability", level: "10", extra: "0",
+    medical: "86000", futureMedical: "0", hospitalDays: "45", outpatientVisits: "3", restDays: "90",
+    nutrition: true, nutritionDays: "30", nursingAfter: true, nursingDays: "30",
+    incomeType: "fixed", monthlyIncome: "8000", customDaily: "0", lostWorkDays: "135",
+    dependency: "none", depYears: "0", mental: "", appraisalFee: "2000", propertyLoss: "0", stopLossDays: "0",
+    extraTransport: "0", lodging: "0", dep1Years: "8", dep1Persons: "2", dep2Years: "0", dep2Persons: "1",
+    dep3Years: "0", dep3Persons: "1", commercialLimit: "1000000", hasCommercial: true, hasCompulsory: true, deductNonMed: true
+  };
+
+  var ratioTouched = false, lwTouched = false;
+
+  var accType = $("accType"), liability = $("liability"), ratio = $("ratio");
+  var injury = $("injury"), level = $("level"), extra = $("extra");
+  var medical = $("medical"), futureMedical = $("futureMedical"), hospitalDays = $("hospitalDays");
+  var outpatientVisits = $("outpatientVisits"), restDays = $("restDays"), nutrition = $("nutrition");
+  var nutritionDays = $("nutritionDays"), nursingAfter = $("nursingAfter"), nursingDays = $("nursingDays");
+  var incomeType = $("incomeType"), monthlyIncome = $("monthlyIncome"), customDaily = $("customDaily");
+  var lostWorkDays = $("lostWorkDays"), dependency = $("dependency"), depYears = $("depYears");
+  var mental = $("mental"), appraisalFee = $("appraisalFee"), propertyLoss = $("propertyLoss");
+  var stopLossDays = $("stopLossDays"), extraTransport = $("extraTransport"), lodging = $("lodging");
+  var dep1Years = $("dep1Years"), dep1Persons = $("dep1Persons"), dep2Years = $("dep2Years"), dep2Persons = $("dep2Persons");
+  var dep3Years = $("dep3Years"), dep3Persons = $("dep3Persons");
+  var commercialLimit = $("commercialLimit"), hasCommercial = $("hasCommercial"), hasCompulsory = $("hasCompulsory"), deductNonMed = $("deductNonMed");
+
+  var form = $("calcForm");
+
+  function nval(el){ var v = parseFloat(el.value); return isFinite(v) ? v : 0; }
+  function syncRatio(){
+    if (!ratioTouched) {
+      var r = JXCalc.defaultRatio(accType.value, liability.value);
+      ratio.value = Math.round(r * 1000) / 10;
+    }
+  }
+  function syncLostWork(){
+    if (!lwTouched) {
+      lostWorkDays.value = nval(hospitalDays) + nval(restDays);
+    }
+  }
+  function updateDisabled(){
+    var dis = injury.value !== "disability";
+    level.disabled = dis;
+    extra.disabled = dis;
+    nutritionDays.disabled = !nutrition.checked;
+    nursingDays.disabled = !nursingAfter.checked;
+    depYears.disabled = dependency.value === "none";
+    customDaily.disabled = incomeType.value !== "custom";
+    monthlyIncome.disabled = incomeType.value !== "fixed";
+  }
+
+  function readInput(){
+    return {
+      accidentType: accType.value,
+      liability: liability.value,
+      ratio: (ratio.value === "" ? "" : nval(ratio) / 100),
+      age: nval($("age")),
+      injury: injury.value,
+      disabilityLevel: nval(level),
+      extraIndex: nval(extra) / 100,
+      medical: nval(medical),
+      futureMedical: nval(futureMedical),
+      hospitalDays: nval(hospitalDays),
+      outpatientVisits: nval(outpatientVisits),
+      restDays: nval(restDays),
+      nutrition: nutrition.checked,
+      nutritionDays: nval(nutritionDays),
+      nursingAfter: nursingAfter.checked,
+      nursingDays: nval(nursingDays),
+      nursingDependency: dependency.value,
+      dependencyYears: nval(depYears),
+      incomeType: incomeType.value,
+      monthlyIncome: nval(monthlyIncome),
+      customDaily: nval(customDaily),
+      lostWorkDays: lostWorkDays.value === "" ? null : nval(lostWorkDays),
+      mental: mental.value === "" ? null : nval(mental),
+      appraisalFee: nval(appraisalFee),
+      propertyLoss: nval(propertyLoss),
+      stopLossDays: nval(stopLossDays),
+      extraTransport: nval(extraTransport),
+      lodging: nval(lodging),
+      dependents: [
+        { years: nval(dep1Years), persons: nval(dep1Persons) },
+        { years: nval(dep2Years), persons: nval(dep2Persons) },
+        { years: nval(dep3Years), persons: nval(dep3Persons) }
+      ],
+      commercialLimit: nval(commercialLimit),
+      hasCommercial: hasCommercial.checked,
+      hasCompulsory: hasCompulsory.checked,
+      deductNonMed: deductNonMed.checked
+    };
+  }
+
+  function renderStack(r){
+    var segs = [
+      { label: "交强险", val: r.insurance.compulsoryPaid, color: "#0f5f63" },
+      { label: "商业三者险", val: r.insurance.commercialPaid, color: "#3f7f93" },
+      { label: "侵权人个人", val: r.insurance.tortfeasor, color: "#c39a52" },
+      { label: "伤者自行承担", val: r.insurance.selfBorne, color: "#c9c2b4" }
+    ];
+    var total = r.total || 1;
+    var bar = $("stackBar"), legend = $("stackLegend");
+    bar.innerHTML = "";
+    legend.innerHTML = "";
+    segs.forEach(function(s){
+      var pct = Math.max(0, s.val / total * 100);
+      var sp = document.createElement("span");
+      sp.style.width = pct + "%";
+      sp.style.background = s.color;
+      bar.appendChild(sp);
+      var item = document.createElement("span");
+      item.innerHTML = '<i style="background:' + s.color + '"></i>' + s.label + " " + fmt(s.val) + "（" + pct.toFixed(1) + "%）";
+      legend.appendChild(item);
+    });
+  }
+
+  function render(){
+    var r = JXCalc.compute(readInput());
+    $("totalLoss").textContent = fmt(r.total);
+    $("received").textContent = fmt(r.insurance.received);
+    $("tortfeasor").textContent = fmt(r.insurance.tortfeasor);
+    $("selfBorne").textContent = fmt(r.insurance.selfBorne);
+    $("ratioNote").textContent = "当前按机动车方 " + fmtPct(r.ratio) + " 计算 · 赔偿年限 " + r.years + " 年" +
+      (r.disabilityIndex > 0 ? " · 伤残赔偿指数 " + fmtPct(r.disabilityIndex) : "") +
+      " · 误工 " + r.lostWorkDays + " 天 × " + fmt(r.dailyIncome) + "/天";
+
+    var itemsBody = $("itemsBody");
+    itemsBody.innerHTML = "";
+    r.items.forEach(function(it){
+      var tr = document.createElement("tr");
+      if (it.amount === 0) tr.className = "zero";
+      tr.innerHTML = "<td>" + esc(it.name) + "</td><td class='amount'>" + fmt(it.amount) + "</td><td>" + esc(it.note) + "</td>";
+      itemsBody.appendChild(tr);
+    });
+    var subRows = [
+      ["小计：医疗类", r.medicalCategory, "医疗费＋后续治疗费＋住院伙食补助费＋营养费"],
+      ["小计：伤残/死亡类", r.disabilityCategory, "误工、护理、交通、住宿、残疾/死亡赔偿、被扶养人、精神抚慰金等"],
+      ["小计：财产类", r.propertyCategory, "财产损失＋停运损失"],
+      ["损失总额", r.total, "含鉴定费；以下按保险顺序分摊"]
+    ];
+    subRows.forEach(function(sr, idx){
+      var tr = document.createElement("tr");
+      tr.className = idx === subRows.length - 1 ? "total" : "sub";
+      tr.innerHTML = "<td>" + sr[0] + "</td><td class='amount'>" + fmt(sr[1]) + "</td><td>" + esc(sr[2]) + "</td>";
+      itemsBody.appendChild(tr);
+    });
+
+    var ins = r.insurance;
+    var rows = [
+      ["交强险—医疗费用项", ins.compulsoryMedical, "限额 " + r.limitsApplied.med.toLocaleString("zh-CN") + " 元，限额内不扣非医保"],
+      ["交强险—死亡伤残项", ins.compulsoryDisability, "限额 " + r.limitsApplied.dis.toLocaleString("zh-CN") + " 元，限额内不分责任比例"],
+      ["交强险—财产损失项", ins.compulsoryProperty, "限额 " + r.limitsApplied.prop.toLocaleString("zh-CN") + " 元"],
+      ["交强险实际赔付", ins.compulsoryPaid, r.insurance.compulsoryPaid === 0 && ins.compulsoryDue > 0 ? "未投保交强险，由侵权人在限额内先行赔偿" : "已投保交强险"],
+      ["商业三者险赔付", ins.commercialPaid, "应赔 " + fmt(ins.commercialPaid + ins.commercialShortfall) + " 元（超出交强险部分 × " + fmtPct(r.ratio) + "，扣非医保后，以商业险限额为限）"],
+      ["侵权人个人承担", ins.tortfeasor, "非医保扣减 " + fmt(ins.nonMedDeduct) + " ＋ 商业险不足 " + fmt(ins.commercialShortfall) + " ＋ 未投保部分 " + fmt(ins.uninsuredCommercial + ins.uninsuredCompulsory) + " ＋ 鉴定费 " + fmt(ins.appraisalBorne) + " ＋ 停运损失 " + fmt(ins.stopLossBorne)],
+      ["伤者自行承担", ins.selfBorne, "超出交强险且按责任比例由伤者自负的部分"],
+      ["核对：交强险＋商业险＋侵权人＋自行承担", ins.received + ins.selfBorne, "应等于损失总额"]
+    ];
+    var body = $("insuranceBody");
+    body.innerHTML = "";
+    rows.forEach(function(row, i){
+      var tr = document.createElement("tr");
+      if (i === 5) tr.className = "sub";
+      if (i === 6) tr.className = "zero";
+      tr.innerHTML = "<td>" + esc(row[0]) + "</td><td class='amount'>" + fmt(row[1]) + "</td><td>" + esc(row[2]) + "</td>";
+      body.appendChild(tr);
+    });
+
+    $("calcFoot").textContent = "核对：损失总额 " + fmt(r.total) + " ＝ 交强险 " + fmt(ins.compulsoryPaid) +
+      " ＋ 商业险 " + fmt(ins.commercialPaid) + " ＋ 侵权人 " + fmt(ins.tortfeasor) + " ＋ 自行承担 " + fmt(ins.selfBorne) +
+      "。本结果为估算，实际以证据、鉴定意见和法院裁判为准。";
+  }
+
+  form.addEventListener("input", function(){ updateDisabled(); render(); });
+  form.addEventListener("change", function(){ updateDisabled(); render(); });
+  accType.addEventListener("change", function(){ if (!ratioTouched) { syncRatio(); } render(); });
+  liability.addEventListener("change", function(){ if (!ratioTouched) { syncRatio(); } render(); });
+  ratio.addEventListener("input", function(){ ratioTouched = true; });
+  hospitalDays.addEventListener("input", function(){ if (!lwTouched) { syncLostWork(); } });
+  restDays.addEventListener("input", function(){ if (!lwTouched) { syncLostWork(); } });
+  lostWorkDays.addEventListener("input", function(){ lwTouched = true; });
+
+  $("resetBtn").addEventListener("click", function(){
+    Object.keys(defaults).forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      if (el.type === "checkbox") el.checked = defaults[id];
+      else el.value = defaults[id];
+    });
+    ratioTouched = false; lwTouched = false;
+    syncRatio(); syncLostWork(); updateDisabled(); render();
+  });
+
+  // 初次渲染
+  syncRatio(); syncLostWork(); updateDisabled(); render();
+})();
+</script>
+</body>
+</html>
