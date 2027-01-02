@@ -316,9 +316,10 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 标签页：按标签名实时筛选
-  //   与友链搜索同一套交互：空格分隔多个关键词需同时命中；
-  //   整组都没命中就收起分区，并显示匹配数量 / 空结果提示。
+  // 标签页：按标签名实时筛选 +「按热度 / 按标签名」排序切换
+  //   筛选与友链页同款：空格分隔多个关键词需同时命中；
+  //   「按标签名」把现有胶囊搬进 #tags-alpha-chips 按拼音/字母重排，
+  //   切回「按热度」再按记忆的原始顺序复原，不重复渲染 DOM。
   // ---------------------------------------------------------------------------
   function initTagSearch() {
     var input = document.getElementById('tags-search-input')
@@ -326,20 +327,61 @@
       return
 
     var clearBtn = document.getElementById('tags-search-clear')
-    var groups = document.querySelectorAll('.tags-group')
-    var chips = document.querySelectorAll('.tags-group .tag-chip')
+    var heatGroups = Array.prototype.slice.call(document.querySelectorAll('.tags-group[data-tags-group]'))
+    var alphaSection = document.getElementById('tags-alpha')
+    var alphaChips = document.getElementById('tags-alpha-chips')
+    var alphaCount = document.getElementById('tags-alpha-count')
+    var titleText = document.getElementById('tags-title-text')
+    var sortBtns = document.querySelectorAll('.tags-sort__btn')
     var emptyTip = document.getElementById('tags-empty')
     var matchCount = document.getElementById('tags-match-count')
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.tags-group[data-tags-group] .tag-chip'))
     if (!chips.length)
       return
 
-    function nameOf(chip) {
-      var t = chip.getAttribute('data-tag-name')
-      if (!t) {
-        t = (chip.querySelector('.tag-chip__name')?.textContent || chip.textContent || '').toLowerCase()
-        chip.setAttribute('data-tag-name', t)
+    var mode = 'hot'
+
+    // 记住每个胶囊初始所在分组与顺序，切回「按热度」时精确复原
+    chips.forEach(function (chip, i) {
+      chip._tagOriginChips = chip.parentElement
+      chip._tagOrder = i
+    })
+
+    function displayName(chip) {
+      var name = chip.getAttribute('data-tag-name')
+      if (!name) {
+        name = (chip.querySelector('.tag-chip__name')?.textContent || chip.textContent || '').trim()
+        chip.setAttribute('data-tag-name', name)
       }
-      return t.toLowerCase()
+      return name
+    }
+
+    function setMode(next) {
+      mode = next
+      if (mode === 'name' && alphaChips) {
+        chips.slice().sort(function (a, b) {
+          return displayName(a).localeCompare(displayName(b), 'zh-Hans-CN', { sensitivity: 'base' })
+        }).forEach(function (chip) {
+          alphaChips.appendChild(chip)
+        })
+      }
+      else {
+        chips.slice().sort(function (a, b) {
+          return a._tagOrder - b._tagOrder
+        }).forEach(function (chip) {
+          chip._tagOriginChips.appendChild(chip)
+        })
+      }
+
+      for (var s = 0; s < sortBtns.length; s++) {
+        var active = sortBtns[s].getAttribute('data-tags-sort') === mode
+        sortBtns[s].classList.toggle('is-active', active)
+        sortBtns[s].setAttribute('aria-pressed', active ? 'true' : 'false')
+      }
+      if (titleText)
+        titleText.textContent = mode === 'name' ? '按标签名排序浏览' : '按热度分组浏览'
+
+      apply()
     }
 
     function apply() {
@@ -349,7 +391,7 @@
 
       for (var i = 0; i < chips.length; i++) {
         var chip = chips[i]
-        var name = nameOf(chip)
+        var name = displayName(chip).toLowerCase()
         var hit = true
         for (var j = 0; j < words.length; j++) {
           if (name.indexOf(words[j]) === -1) {
@@ -366,21 +408,37 @@
         }
       }
 
-      for (var k = 0; k < groups.length; k++) {
-        var members = groups[k].querySelectorAll('.tag-chip')
-        var any = false
-        for (var m = 0; m < members.length; m++) {
-          if (!members[m].hasAttribute('hidden')) {
-            any = true
-            break
-          }
+      if (mode === 'name') {
+        for (var g = 0; g < heatGroups.length; g++)
+          heatGroups[g].setAttribute('hidden', '')
+        if (alphaSection) {
+          if (shown)
+            alphaSection.removeAttribute('hidden')
+          else
+            alphaSection.setAttribute('hidden', '')
         }
-        if (any)
-          groups[k].removeAttribute('hidden')
-        else
-          groups[k].setAttribute('hidden', '')
+      }
+      else {
+        if (alphaSection)
+          alphaSection.setAttribute('hidden', '')
+        for (var k = 0; k < heatGroups.length; k++) {
+          var members = heatGroups[k].querySelectorAll('.tag-chip')
+          var any = false
+          for (var m = 0; m < members.length; m++) {
+            if (!members[m].hasAttribute('hidden')) {
+              any = true
+              break
+            }
+          }
+          if (any)
+            heatGroups[k].removeAttribute('hidden')
+          else
+            heatGroups[k].setAttribute('hidden', '')
+        }
       }
 
+      if (alphaCount)
+        alphaCount.textContent = String(shown)
       if (clearBtn)
         clearBtn.hidden = !q
       if (emptyTip)
@@ -389,6 +447,14 @@
         matchCount.hidden = !q
         matchCount.textContent = q ? '匹配 ' + shown + ' 个标签' : ''
       }
+    }
+
+    for (var b = 0; b < sortBtns.length; b++) {
+      sortBtns[b].addEventListener('click', function () {
+        var next = this.getAttribute('data-tags-sort')
+        if (next !== mode)
+          setMode(next)
+      })
     }
 
     input.addEventListener('input', apply)

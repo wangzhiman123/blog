@@ -4,8 +4,8 @@
   与主题原版的两点区别：
   1. 统计标签文章数时跳过私密文章，与 term.html「标签页不展示私密文章」一致；
   2. 由原来一整片纯文字标签，改为「工具栏 + 高频 / 常用 / 单次」分组卡片，
-     带文章数徽章与实时筛选框。搜索交互见 assets/js/custom.js 的 initTagSearch，
-     样式见 assets/scss/custom.scss 末尾「标签页」段落。
+     带文章数徽章、实时筛选框与「按热度 / 按标签名」排序切换。
+     交互见 assets/js/custom.js 的 initTagSearch，样式见 assets/scss/custom.scss 末尾「标签页」段落。
 
   主题升级后请对照 themes/FixIt/layouts/tags.html 检查上面的统计逻辑。
 */ -}}
@@ -39,9 +39,17 @@
 <div class="tags-board">
   <div class="tags-toolbar">
     <div class="tags-toolbar__info">
-      <span class="tags-toolbar__title">{{- dict "Class" "fa-solid fa-chart-simple" | partial "plugin/icon.html" -}}按热度分组浏览</span>
+      <span class="tags-toolbar__title">{{- dict "Class" "fa-solid fa-chart-simple" | partial "plugin/icon.html" -}}<span id="tags-title-text">按热度分组浏览</span></span>
       <span class="tags-toolbar__meta">共 {{ len $stats }} 个标签 · 点击任意标签查看对应文章</span>
       <span class="tags-match-count" id="tags-match-count" hidden></span>
+    </div>
+    <div class="tags-sort" role="group" aria-label="标签排序方式">
+      <button type="button" class="tags-sort__btn is-active" data-tags-sort="hot" aria-pressed="true">
+        {{- dict "Class" "fa-solid fa-fire" | partial "plugin/icon.html" -}}按热度
+      </button>
+      <button type="button" class="tags-sort__btn" data-tags-sort="name" aria-pressed="false">
+        {{- dict "Class" "fa-solid fa-arrow-down-a-z" | partial "plugin/icon.html" -}}按标签名
+      </button>
     </div>
     <div class="tags-search">
       {{- dict "Class" "fa-solid fa-magnifying-glass" | partial "plugin/icon.html" -}}
@@ -86,6 +94,19 @@
       </section>
     {{- end -}}
   {{- end -}}
+
+  {{- /* 按标签名排序视图：由 custom.js 把上面的标签胶囊搬进来重排，不重复输出 DOM */ -}}
+  <section class="tags-group tags-group--alpha" id="tags-alpha" hidden>
+    <div class="tags-group__head">
+      <h2 class="tags-group__title">
+        {{- dict "Class" "fa-solid fa-arrow-down-a-z" | partial "plugin/icon.html" -}}
+        <span>标签索引</span>
+        <span class="tags-group__count" id="tags-alpha-count">{{ len $stats }}</span>
+      </h2>
+      <p class="tags-group__desc">按标签名称排序（中文按拼音，英文按字母）</p>
+    </div>
+    <div class="tags-group__chips" id="tags-alpha-chips"></div>
+  </section>
 
   <p class="tags-empty" id="tags-empty" hidden>没有找到匹配的标签，换个关键词试试。</p>
 </div>

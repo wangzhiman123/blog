@@ -2283,6 +2283,55 @@ main.fi-container > .page.home.posts {
   }
 }
 
+// 排序切换：按热度分组 / 按标签名排序
+.tags-sort {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  background-color: #f0f2f4;
+  background-color: light-dark(#f0f2f4, #262c34);
+  border: 1px solid #e6e8eb;
+  border: 1px solid light-dark(#e6e8eb, #30363d);
+  border-radius: 999px;
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    height: 1.8rem;
+    padding: 0 0.72rem;
+    font-size: 0.8rem;
+    line-height: 1;
+    color: #57606a;
+    color: light-dark(#57606a, #9aa7b4);
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+
+    i {
+      font-size: 0.75rem;
+    }
+
+    &:hover {
+      color: #1f2328;
+      color: light-dark(#1f2328, #e6edf3);
+    }
+
+    &.is-active {
+      font-weight: 600;
+      color: #ffffff;
+      color: light-dark(#ffffff, #10261c);
+      background-color: #0a9e50;
+      background-color: light-dark(#0a9e50, #3fcf8e);
+      box-shadow: 0 2px 6px light-dark(rgba(10, 158, 80, 0.22), rgba(0, 0, 0, 0.35));
+    }
+  }
+}
+
 .tags-group {
   padding: 1.05rem 1.2rem 1.2rem;
   background-color: #ffffff;
@@ -2490,6 +2539,11 @@ main.fi-container > .page.home.posts {
 @media (max-width: 767.98px) {
   .tags-toolbar {
     padding: 0.8rem 0.9rem;
+  }
+
+  .tags-sort {
+    flex: 1 1 auto;
+    justify-content: center;
   }
 
   .tags-search {
