@@ -4,6 +4,8 @@ date: 2026-11-19T09:00:00+08:00
 categories:
 - 工作
 - 非诉实务
+tags:
+- 律师调取工商内档
 summary: "本文王志满律师分享南昌市高新区工商调档详细流程。"
 description: "本文王志满律师分享南昌市高新区工商调档详细流程。"
 featured_image_preview: ""
