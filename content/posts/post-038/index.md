@@ -11,6 +11,41 @@ tags:
 - 资料下载
 ---
 
+{{< litigation-fee-assets >}}
+
+不想手动套用下面的 Excel 公式？输入金额即可直接算出案件受理费、保全申请费和执行申请费：
+
+<div class="sf-calc" id="sf-calc">
+<section class="sf-box" aria-label="诉讼费用在线计算器">
+<div class="sf-head"><h3>诉讼费用在线计算器</h3><span>依据《诉讼费用交纳办法》 · 实时计算</span></div>
+<div class="sf-body">
+<div class="sf-input-row">
+<label for="sf-amount">诉讼标的 / 保全财产 / 执行金额</label>
+<div class="sf-input-wrap"><input id="sf-amount" type="number" min="0" max="1000000000000" step="0.01" value="100000" inputmode="decimal" placeholder="请输入金额"><span>元</span></div>
+</div>
+<div class="sf-options">
+<label class="sf-check"><input id="sf-half" type="checkbox"> 适用简易程序或调解结案（案件受理费减半）</label>
+<button type="button" class="sf-reset" id="sf-clear">清空</button>
+</div>
+<div class="sf-quick"><span>常用金额：</span><button type="button" data-sf-amount="10000">1万</button><button type="button" data-sf-amount="50000">5万</button><button type="button" data-sf-amount="100000">10万</button><button type="button" data-sf-amount="500000">50万</button><button type="button" data-sf-amount="896000">89.6万</button><button type="button" data-sf-amount="1000000">100万</button><button type="button" data-sf-amount="10000000">1000万</button></div>
+<p class="sf-error" id="sf-error" hidden></p>
+</div>
+<div class="sf-results" aria-live="polite">
+<div class="sf-cards">
+<div class="sf-card sf-primary"><span>案件受理费</span><strong id="sf-acceptance">—</strong><small id="sf-acceptance-note"></small></div>
+<div class="sf-card"><span>保全申请费</span><strong id="sf-preservation">—</strong><small>最高不超过 5,000 元</small></div>
+<div class="sf-card sf-amber"><span>执行申请费</span><strong id="sf-execution">—</strong><small>执行后由被执行人负担</small></div>
+</div>
+<h4>适用速算公式与计算结果</h4>
+<div class="sf-table-wrap"><table class="sf-table">
+<thead><tr><th>费用项目</th><th>速算公式</th><th class="sf-num">计算结果</th></tr></thead>
+<tbody id="sf-detail"></tbody>
+</table></div>
+<p class="sf-foot" id="sf-foot"></p>
+</div>
+</section>
+</div>
+
 ## **一、公式结果**
 
 当需要在Excel表格中根据不同金额的诉讼标的来计算诉讼费（案件受理费）时，可以复制以下公式计算得出结果。首先选中B1单元格，并将以下公式复制并粘贴到B1单元格中，此时在A1单元格输入诉讼标的金额（一般等于起诉总金额），B1单元格中便会自动计算得出诉讼费（案件受理费）的结果。
@@ -175,9 +210,9 @@ IF(A1<500000,A1*1.5%-100,
 
 IF(A1<5000000,A1*1%+2400,
 
-IF(A1<10000000,A1*0.5%+24700,
+IF(A1<10000000,A1*0.5%+27400,
 
-A1*0.1%+77400))））
+A1*0.1%+67400))））
 
 3.2.2费用结构
 
@@ -199,9 +234,9 @@ A1*0.1%+77400))））
 
 3.500001-5000000元，金额×1%+2400元
 
-4.5000001-10000000元，金额×0.5%+24700元
+4.5000001-10000000元，金额×0.5%+27400元
 
-5.10000000元以上，金额×0.1%+77400元
+5.10000000元以上，金额×0.1%+67400元
 
 ## **四、资源下载**
 
