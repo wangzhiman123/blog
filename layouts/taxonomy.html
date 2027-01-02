@@ -22,6 +22,8 @@
     {{- $count := len .Data.Terms.ByCount -}}
     {{- if eq $taxonomies "authors" -}}
       {{- $count = len (partial "function/author-terms.html" .) -}}
+    {{- else if eq $taxonomies "tags" -}}
+      {{- $count = len (partial "custom/public-tags.html" .) -}}
     {{- end -}}
     <div class="page archive">
       <h1 class="archive-title animate__animated animate__pulse animate__faster">

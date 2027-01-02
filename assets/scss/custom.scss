@@ -2136,3 +2136,391 @@ main.fi-container > .page.home.posts {
     left: calc(-1.25rem - 7px);
   }
 }
+
+// -----------------------------------------------------------------------------
+// 标签页（/tags/）：从一片纯文字改为「工具栏 + 热度分组卡片」
+//   模板是 layouts/tags.html（覆盖主题 tags.html），筛选交互见 custom.js。
+//   分组：高频（≥4 篇）/ 常用（2–3 篇）/ 单次（1 篇），
+//   同一组内按 data-grade 区分字号与配色，避免主题那种大小乱飞的标签云。
+//   宽度对齐首页 1040px，浅色/深色都走 light-dark()。
+// -----------------------------------------------------------------------------
+.page.archive:has(.tags-board) {
+  width: 1040px !important;
+  max-width: 100% !important;
+
+  .archive-title {
+    margin-bottom: 0.75rem;
+
+    sup {
+      margin-inline-end: 0.25rem;
+    }
+  }
+}
+
+.tags-board {
+  display: grid;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.tags-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.9rem 1.15rem;
+  background-color: #ffffff;
+  background-color: light-dark(#ffffff, #1f2328);
+  border: 1px solid #e6e8eb;
+  border: 1px solid light-dark(#e6e8eb, #30363d);
+  border-radius: 0.75rem;
+
+  &__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #24292f;
+    color: light-dark(#24292f, #e6edf3);
+
+    i {
+      color: #0a9e50;
+      color: light-dark(#0a9e50, #3fcf8e);
+    }
+  }
+
+  &__meta {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.8rem;
+    color: #8b949e;
+    color: light-dark(#8b949e, #7d8590);
+  }
+}
+
+.tags-match-count {
+  display: inline-block;
+  margin-inline-start: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: #0a9e50;
+  color: light-dark(#0a9e50, #3fcf8e);
+  background-color: #eaf8f0;
+  background-color: light-dark(#eaf8f0, #143025);
+  border-radius: 999px;
+}
+
+.tags-search {
+  position: relative;
+  display: flex;
+  flex: 0 1 21rem;
+  align-items: center;
+  min-width: 14rem;
+  height: 2.4rem;
+  padding: 0 0.7rem;
+  background: #faf8f3;
+  background: light-dark(#faf8f3, #252c36);
+  border: 1px solid #d8d3c8;
+  border: 1px solid light-dark(#d8d3c8, #3e4a5a);
+  border-radius: 999px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:focus-within {
+    border-color: #0a9e50;
+    box-shadow: 0 0 0 3px rgba(10, 158, 80, 0.14);
+  }
+
+  > i {
+    flex: none;
+    font-size: 0.85rem;
+    color: #8b949e;
+    color: light-dark(#8b949e, #7d8590);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0 0.45rem;
+    font-size: 0.88rem;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    outline: none;
+
+    &::placeholder {
+      color: #8b949e;
+      color: light-dark(#8b949e, #7d8590);
+    }
+
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+  }
+
+  &__clear {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    font-size: 0.75rem;
+    line-height: 1;
+    color: #8b949e;
+    color: light-dark(#8b949e, #7d8590);
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+
+    &:hover {
+      color: #24292f;
+      color: light-dark(#24292f, #e6edf3);
+      background: rgba(140, 140, 140, 0.15);
+    }
+  }
+}
+
+.tags-group {
+  padding: 1.05rem 1.2rem 1.2rem;
+  background-color: #ffffff;
+  background-color: light-dark(#ffffff, #1f2328);
+  border: 1px solid #e6e8eb;
+  border: 1px solid light-dark(#e6e8eb, #30363d);
+  border-radius: 0.75rem;
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding-bottom: 0.7rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 1px dashed #e6e8eb;
+    border-bottom: 1px dashed light-dark(#e6e8eb, #30363d);
+  }
+
+  &__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #1f2328;
+    color: light-dark(#1f2328, #e6edf3);
+
+    i {
+      color: #0a9e50;
+      color: light-dark(#0a9e50, #3fcf8e);
+    }
+  }
+
+  &__count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.35rem;
+    height: 1.25rem;
+    padding: 0 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: #57606a;
+    color: light-dark(#57606a, #9aa7b4);
+    background-color: #f0f2f4;
+    background-color: light-dark(#f0f2f4, #2b3138);
+    border-radius: 999px;
+  }
+
+  &__desc {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #8b949e;
+    color: light-dark(#8b949e, #7d8590);
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  // 三组用不同颜色的小图标区分热度层级
+  &--common &__title i {
+    color: #0969da;
+    color: light-dark(#0969da, #58a6ff);
+  }
+
+  &--minor &__title i {
+    color: #c2a86f;
+    color: light-dark(#c2a86f, #d9bd86);
+  }
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.68rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #3b4148;
+  color: light-dark(#3b4148, #c9d1d9);
+  text-decoration: none;
+  background-color: #f4f6f8;
+  background-color: light-dark(#f4f6f8, #262c34);
+  border: 1px solid #e6e8eb;
+  border: 1px solid light-dark(#e6e8eb, #30363d);
+  border-radius: 999px;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease, transform 0.2s ease;
+
+  &__count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.2rem;
+    height: 1.2rem;
+    padding: 0 0.3rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #8b949e;
+    color: light-dark(#8b949e, #7d8590);
+    background-color: rgba(140, 140, 140, 0.14);
+    border-radius: 999px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: #0a9e50;
+    color: light-dark(#0a9e50, #3fcf8e);
+    background-color: #ffffff;
+    background-color: light-dark(#ffffff, #1f2328);
+    border-color: #0a9e50;
+    box-shadow: 0 5px 14px light-dark(rgba(10, 158, 80, 0.13), rgba(0, 0, 0, 0.4));
+    text-decoration: none;
+    transform: translateY(-2px);
+
+    .tag-chip__count {
+      color: inherit;
+      background-color: rgba(10, 158, 80, 0.14);
+    }
+  }
+
+  // ≥8 篇：最热，绿色实感最强
+  &[data-grade='3'] {
+    padding: 0.42rem 0.85rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #0b6e3b;
+    color: light-dark(#0b6e3b, #7ee2a8);
+    background-color: #eaf8f0;
+    background-color: light-dark(#eaf8f0, #143025);
+    border-color: #b7e4c7;
+    border-color: light-dark(#b7e4c7, #235340);
+
+    .tag-chip__count {
+      color: #0b6e3b;
+      color: light-dark(#0b6e3b, #7ee2a8);
+      background-color: rgba(10, 158, 80, 0.18);
+    }
+  }
+
+  // 4–7 篇：次热，淡绿底
+  &[data-grade='2'] {
+    padding: 0.36rem 0.78rem;
+    font-size: 0.93rem;
+    font-weight: 500;
+    color: #146b43;
+    color: light-dark(#146b43, #89d4b0);
+    background-color: #f2f9f5;
+    background-color: light-dark(#f2f9f5, #1c2c26);
+    border-color: #cde7d7;
+    border-color: light-dark(#cde7d7, #2b463a);
+
+    .tag-chip__count {
+      color: #146b43;
+      color: light-dark(#146b43, #89d4b0);
+      background-color: rgba(10, 158, 80, 0.14);
+    }
+  }
+
+  // 2–3 篇：常规中性色
+  &[data-grade='1'] {
+    font-size: 0.88rem;
+  }
+
+  // 1 篇：收小、稍淡，不抢前面两组
+  &[data-grade='0'] {
+    padding: 0.26rem 0.62rem;
+    font-size: 0.82rem;
+    color: #57606a;
+    color: light-dark(#57606a, #9aa7b4);
+  }
+}
+
+.tags-empty {
+  margin: 0;
+  padding: 2rem 1rem;
+  font-size: 0.9rem;
+  text-align: center;
+  color: #8b949e;
+  color: light-dark(#8b949e, #7d8590);
+  background-color: #ffffff;
+  background-color: light-dark(#ffffff, #1f2328);
+  border: 1px dashed #d8dee4;
+  border: 1px dashed light-dark(#d8dee4, #30363d);
+  border-radius: 0.75rem;
+}
+
+// inline-flex / block 会盖掉浏览器给 [hidden] 的默认 display:none，必须显式提权
+.tags-group .tag-chip[hidden],
+.tags-board .tags-group[hidden],
+.tags-board .tags-match-count[hidden],
+.tags-search__clear[hidden],
+.tags-empty[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 767.98px) {
+  .tags-toolbar {
+    padding: 0.8rem 0.9rem;
+  }
+
+  .tags-search {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .tags-group {
+    padding: 0.9rem 0.9rem 1rem;
+  }
+
+  .tags-group__title {
+    font-size: 0.98rem;
+  }
+
+  .tag-chip {
+    padding: 0.26rem 0.6rem;
+    font-size: 0.82rem;
+
+    &[data-grade='3'] {
+      padding: 0.34rem 0.72rem;
+      font-size: 0.92rem;
+    }
+
+    &[data-grade='2'] {
+      padding: 0.3rem 0.66rem;
+      font-size: 0.87rem;
+    }
+
+    &[data-grade='0'] {
+      font-size: 0.78rem;
+    }
+  }
+}

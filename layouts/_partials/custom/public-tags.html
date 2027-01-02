@@ -1,0 +1,19 @@
+{{- /*
+  统计公开标签及其文章数：跳过私密文章，
+  与 term.html「标签页不展示私密文章」保持一致，
+  避免标签页标题数字与下方标签数量对不上。
+  返回 [{Page, Count}, ...]。
+*/ -}}
+{{- $stats := slice -}}
+{{- range .Site.Taxonomies.tags.ByCount -}}
+  {{- $count := 0 -}}
+  {{- range .WeightedPages -}}
+    {{- if not (partial "custom/is-private-page.html" .Page) -}}
+      {{- $count = add $count 1 -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if gt $count 0 -}}
+    {{- $stats = $stats | append (dict "Page" .Page "Count" $count) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $stats -}}

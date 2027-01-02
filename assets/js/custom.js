@@ -316,6 +316,102 @@
   }
 
   // ---------------------------------------------------------------------------
+  // 标签页：按标签名实时筛选
+  //   与友链搜索同一套交互：空格分隔多个关键词需同时命中；
+  //   整组都没命中就收起分区，并显示匹配数量 / 空结果提示。
+  // ---------------------------------------------------------------------------
+  function initTagSearch() {
+    var input = document.getElementById('tags-search-input')
+    if (!input)
+      return
+
+    var clearBtn = document.getElementById('tags-search-clear')
+    var groups = document.querySelectorAll('.tags-group')
+    var chips = document.querySelectorAll('.tags-group .tag-chip')
+    var emptyTip = document.getElementById('tags-empty')
+    var matchCount = document.getElementById('tags-match-count')
+    if (!chips.length)
+      return
+
+    function nameOf(chip) {
+      var t = chip.getAttribute('data-tag-name')
+      if (!t) {
+        t = (chip.querySelector('.tag-chip__name')?.textContent || chip.textContent || '').toLowerCase()
+        chip.setAttribute('data-tag-name', t)
+      }
+      return t.toLowerCase()
+    }
+
+    function apply() {
+      var q = input.value.replace(/^\s+|\s+$/g, '').toLowerCase()
+      var words = q ? q.split(/\s+/) : []
+      var shown = 0
+
+      for (var i = 0; i < chips.length; i++) {
+        var chip = chips[i]
+        var name = nameOf(chip)
+        var hit = true
+        for (var j = 0; j < words.length; j++) {
+          if (name.indexOf(words[j]) === -1) {
+            hit = false
+            break
+          }
+        }
+        if (hit) {
+          chip.removeAttribute('hidden')
+          shown++
+        }
+        else {
+          chip.setAttribute('hidden', '')
+        }
+      }
+
+      for (var k = 0; k < groups.length; k++) {
+        var members = groups[k].querySelectorAll('.tag-chip')
+        var any = false
+        for (var m = 0; m < members.length; m++) {
+          if (!members[m].hasAttribute('hidden')) {
+            any = true
+            break
+          }
+        }
+        if (any)
+          groups[k].removeAttribute('hidden')
+        else
+          groups[k].setAttribute('hidden', '')
+      }
+
+      if (clearBtn)
+        clearBtn.hidden = !q
+      if (emptyTip)
+        emptyTip.hidden = shown !== 0
+      if (matchCount) {
+        matchCount.hidden = !q
+        matchCount.textContent = q ? '匹配 ' + shown + ' 个标签' : ''
+      }
+    }
+
+    input.addEventListener('input', apply)
+    input.addEventListener('search', apply)
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && input.value) {
+        input.value = ''
+        apply()
+      }
+    })
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        input.value = ''
+        apply()
+        input.focus()
+      })
+    }
+
+    apply()
+  }
+
+  // ---------------------------------------------------------------------------
   // 列表卡片的阅读量与评论数
   //
   // Hugo 构建期拿不到这两个数字，模板只输出短横线占位，这里异步补齐：
@@ -1289,6 +1385,7 @@
     initArticleViews()
     initFriendAvatarFallback()
     initFriendSearch()
+    initTagSearch()
     initFootnoteJump()
     initImageZoom()
     initLockedCategory()

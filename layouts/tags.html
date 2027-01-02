@@ -1,37 +1,91 @@
-{{- /* Tags Page（覆盖主题 tags.html）——多一件事：统计标签文章数时跳过私密文章，
-       与 term.html 里「标签页不展示私密文章」保持一致，避免出现「标签显示 1 篇、点进去是空」。
-       主题升级后请对照 themes/FixIt/layouts/tags.html 更新。 */ -}}
+{{- /*
+  Tags Page（覆盖主题 tags.html）
+
+  与主题原版的两点区别：
+  1. 统计标签文章数时跳过私密文章，与 term.html「标签页不展示私密文章」一致；
+  2. 由原来一整片纯文字标签，改为「工具栏 + 高频 / 常用 / 单次」分组卡片，
+     带文章数徽章与实时筛选框。搜索交互见 assets/js/custom.js 的 initTagSearch，
+     样式见 assets/scss/custom.scss 末尾「标签页」段落。
+
+  主题升级后请对照 themes/FixIt/layouts/tags.html 检查上面的统计逻辑。
+*/ -}}
 {{- $tagCloud := .Site.Params.tag_cloud -}}
-{{- $stats := slice -}}
-{{- range .Site.Taxonomies.tags.ByCount -}}
-  {{- $count := 0 -}}
-  {{- range .WeightedPages -}}
-    {{- if not (partial "custom/is-private-page.html" .Page) -}}
-      {{- $count = add $count 1 -}}
-    {{- end -}}
-  {{- end -}}
-  {{- if gt $count 0 -}}
-    {{- $stats = $stats | append (dict "Page" .Page "Count" $count) -}}
-  {{- end -}}
-{{- end -}}
+{{- $stats := partial "custom/public-tags.html" . -}}
 {{- if and $tagCloud.enable (eq $tagCloud.orderby "name") -}}
   {{- $stats = sort $stats "Page.LinkTitle" "asc" -}}
+{{- else -}}
+  {{- $stats = sort $stats "Count" "desc" -}}
 {{- end -}}
 
-<div class="tags{{ with $tagCloud.enable }} tag-cloud-tags{{ end }}">
-  {{- /* Tags Cloud */ -}}
-  {{- if $tagCloud.enable -}}
-    {{- $baseGrade := div ($tagCloud.peak_count | default 10) 10.0 -}}
-    {{- $minFont := $tagCloud.min | default 16 -}}
-    {{- $baseFont := div (sub ($tagCloud.max | default 32) $minFont) 10.0 -}}
-    {{- range $stats -}}
-      {{- $grade := math.Min (math.Floor (div (sub .Count 1) $baseGrade)) 10 -}}
-      {{- $fontSize := add $minFont (mul $grade $baseFont) -}}
-      <a href='{{ partial "function/escapeurl.html" .Page.RelPermalink }}' class="tag-item" data-grade="{{ $grade }}" style="--fi-tag-cloud-font: {{ $fontSize }}px">{{ .Page.LinkTitle }} <sup>{{ .Count }}</sup></a>
-    {{- end -}}
+{{- $hot := slice -}}
+{{- $common := slice -}}
+{{- $minor := slice -}}
+{{- range $stats -}}
+  {{- if ge .Count 4 -}}
+    {{- $hot = $hot | append . -}}
+  {{- else if ge .Count 2 -}}
+    {{- $common = $common | append . -}}
   {{- else -}}
-    {{- range $stats -}}
-      <a href='{{ partial "function/escapeurl.html" .Page.RelPermalink }}' class="tag-item">{{ .Page.LinkTitle }} <sup>{{ .Count }}</sup></a>
+    {{- $minor = $minor | append . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $groups := slice
+  (dict "Key" "hot" "Title" "高频标签" "Desc" "4 篇及以上，本站最常涉及的主题" "Icon" "fa-solid fa-fire" "Items" $hot)
+  (dict "Key" "common" "Title" "常用标签" "Desc" "2–3 篇，按业务与生活场景细分" "Icon" "fa-solid fa-layer-group" "Items" $common)
+  (dict "Key" "minor" "Title" "单次标签" "Desc" "仅 1 篇，按关键词归档" "Icon" "fa-solid fa-tag" "Items" $minor)
+-}}
+
+<div class="tags-board">
+  <div class="tags-toolbar">
+    <div class="tags-toolbar__info">
+      <span class="tags-toolbar__title">{{- dict "Class" "fa-solid fa-chart-simple" | partial "plugin/icon.html" -}}按热度分组浏览</span>
+      <span class="tags-toolbar__meta">共 {{ len $stats }} 个标签 · 点击任意标签查看对应文章</span>
+      <span class="tags-match-count" id="tags-match-count" hidden></span>
+    </div>
+    <div class="tags-search">
+      {{- dict "Class" "fa-solid fa-magnifying-glass" | partial "plugin/icon.html" -}}
+      <input type="search" id="tags-search-input" placeholder="筛选标签，如：借贷、档案、WorkBuddy" autocomplete="off" aria-label="筛选标签">
+      <button type="button" class="tags-search__clear" id="tags-search-clear" aria-label="清空筛选" hidden>
+        {{- dict "Class" "fa-solid fa-xmark" | partial "plugin/icon.html" -}}
+      </button>
+    </div>
+  </div>
+
+  {{- range $g := $groups -}}
+    {{- with $g.Items -}}
+      <section class="tags-group tags-group--{{ $g.Key }}" data-tags-group="{{ $g.Key }}">
+        <div class="tags-group__head">
+          <h2 class="tags-group__title">
+            {{- dict "Class" $g.Icon | partial "plugin/icon.html" -}}
+            <span>{{ $g.Title }}</span>
+            <span class="tags-group__count">{{ len . }}</span>
+          </h2>
+          <p class="tags-group__desc">{{ $g.Desc }}</p>
+        </div>
+        <div class="tags-group__chips">
+          {{- range . -}}
+            {{- $grade := 0 -}}
+            {{- if ge .Count 8 -}}
+              {{- $grade = 3 -}}
+            {{- else if ge .Count 4 -}}
+              {{- $grade = 2 -}}
+            {{- else if ge .Count 2 -}}
+              {{- $grade = 1 -}}
+            {{- end -}}
+            <a href='{{ partial "function/escapeurl.html" .Page.RelPermalink }}'
+               class="tag-chip"
+               data-grade="{{ $grade }}"
+               data-tag-name="{{ .Page.LinkTitle }}"
+               title="{{ .Page.LinkTitle }} · {{ .Count }} 篇文章">
+              <span class="tag-chip__name">{{ .Page.LinkTitle }}</span>
+              <span class="tag-chip__count">{{ .Count }}</span>
+            </a>
+          {{- end -}}
+        </div>
+      </section>
     {{- end -}}
   {{- end -}}
+
+  <p class="tags-empty" id="tags-empty" hidden>没有找到匹配的标签，换个关键词试试。</p>
 </div>
