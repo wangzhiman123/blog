@@ -1,0 +1,54 @@
+/* 律师费在线计算器 · 独立样式（全部限定在 .lf-calc 内，不影响站点主题） */
+.lf-calc {
+  --lf-line:#e4ded0; --lf-line-strong:#cfc6b4; --lf-brand:#0f5f63; --lf-brand-deep:#0b4447;
+  --lf-brand-soft:#eaf2f0; --lf-muted:#5f6d74; --lf-ink:#1f2a30;
+  --lf-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --lf-sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC",sans-serif;
+  box-sizing:border-box; font-family:var(--lf-sans); color:var(--lf-ink);
+  font-size:16px; line-height:1.85; margin:0 0 30px;
+}
+.lf-calc *, .lf-calc *::before, .lf-calc *::after { box-sizing:border-box; }
+.lf-calc p, .lf-calc h3, .lf-calc h4, .lf-calc label, .lf-calc table, .lf-calc input, .lf-calc button { font-family:var(--lf-sans); }
+.lf-calc .lf-box { border:1px solid var(--lf-line-strong); background:#fbfaf5; border-radius:3px; overflow:hidden; }
+.lf-calc .lf-head { background:#0f5f63; color:#fff; padding:15px 22px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 16px; align-items:baseline; }
+.lf-calc .lf-head h3 { margin:0; color:#fff; font-size:18px; font-family:var(--lf-serif); line-height:1.5; }
+.lf-calc .lf-head span { font-size:12px; color:#bcd6d3; }
+.lf-calc .lf-body { padding:18px 22px 14px; }
+.lf-calc .lf-input-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(180px,300px); align-items:center; gap:8px 18px; }
+.lf-calc .lf-input-row > label { font-size:14px; font-weight:700; color:#26343a; margin:0; }
+.lf-calc .lf-input-wrap { display:flex; align-items:center; border:1px solid #cfc6b4; background:#fff8df; border-radius:2px; overflow:hidden; }
+.lf-calc .lf-input-wrap input { width:100%; border:0; background:transparent; padding:9px 10px; font:inherit; font-size:17px; font-weight:700; color:#1c2b31; text-align:right; outline:none; min-width:0; font-variant-numeric:tabular-nums; }
+.lf-calc .lf-input-wrap input:focus { background:#fff; }
+.lf-calc .lf-input-wrap > span { font-size:12.5px; color:#7c8790; padding-right:10px; flex:0 0 auto; }
+.lf-calc .lf-options { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; margin-top:12px; }
+.lf-calc .lf-quick { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px; }
+.lf-calc .lf-quick > span { font-size:12px; color:var(--lf-muted); }
+.lf-calc .lf-quick button, .lf-calc .lf-reset { border:1px solid #d8cfbe; background:#fffdf8; color:#334147; padding:3px 10px; font:inherit; font-size:12px; border-radius:2px; cursor:pointer; line-height:1.6; }
+.lf-calc .lf-quick button:hover, .lf-calc .lf-reset:hover { border-color:var(--lf-brand); color:var(--lf-brand-deep); background:var(--lf-brand-soft); }
+.lf-calc .lf-error { color:#a33a24; font-size:13px; margin:10px 0 0; }
+.lf-calc .lf-results { border-top:1px dashed var(--lf-line-strong); padding:18px 22px 20px; background:#fff; }
+.lf-calc .lf-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:6px; }
+.lf-calc .lf-card { border:1px solid var(--lf-line); padding:12px 14px; background:#fbf8f0; }
+.lf-calc .lf-card > span { font-size:12px; color:var(--lf-muted); display:block; margin-bottom:4px; }
+.lf-calc .lf-card strong { display:block; font-family:var(--lf-serif); font-size:21px; color:#1b3437; font-variant-numeric:tabular-nums; line-height:1.3; word-break:break-all; }
+.lf-calc .lf-card small { display:block; font-size:11.5px; color:#8a969b; margin-top:4px; line-height:1.5; }
+.lf-calc .lf-card.lf-primary { background:#0f5f63; border-color:#0f5f63; }
+.lf-calc .lf-card.lf-primary > span { color:#bcd6d3; }
+.lf-calc .lf-card.lf-primary strong { color:#fff; }
+.lf-calc .lf-card.lf-primary small { color:#bcd6d3; }
+.lf-calc .lf-card.lf-amber { background:#fbf1e2; border-color:#e6d2b4; }
+.lf-calc .lf-results h4 { font-size:14px; margin:18px 0 8px; color:#1c2b31; }
+.lf-calc .lf-table-wrap { overflow-x:auto; border:1px solid var(--lf-line); }
+.lf-calc .lf-table { width:100%; border-collapse:collapse; font-size:13px; line-height:1.65; background:#fff; margin:0; }
+.lf-calc .lf-table th { background:#edf3f1; color:#173b3d; font-weight:700; text-align:left; padding:8px 10px; border-bottom:1px solid var(--lf-line-strong); border-right:1px solid #e8e2d6; white-space:nowrap; }
+.lf-calc .lf-table td { padding:8px 10px; border-bottom:1px solid #eee9dd; border-right:1px solid #f0ece2; vertical-align:top; }
+.lf-calc .lf-table th:last-child, .lf-calc .lf-table td:last-child { border-right:none; }
+.lf-calc .lf-table tbody tr:nth-child(even) td { background:#fbf9f4; }
+.lf-calc .lf-table td.lf-num, .lf-calc .lf-table th.lf-num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.lf-calc .lf-foot { font-size:12px; color:var(--lf-muted); margin:12px 0 0; line-height:1.75; }
+@media (max-width:780px) {
+  .lf-calc .lf-input-row { grid-template-columns:1fr; }
+  .lf-calc .lf-cards { grid-template-columns:1fr; }
+  .lf-calc .lf-body, .lf-calc .lf-results { padding-left:14px; padding-right:14px; }
+  .lf-calc .lf-head { padding-left:14px; padding-right:14px; }
+}

@@ -9,7 +9,40 @@ categories:
 tags:
 - 律师费
 - 资料下载
+weight: -1
 ---
+
+{{< lawyer-fee-assets >}}
+
+不想手动套用下面的 Excel 公式？输入案件标的额即可直接算出三套收费标准下的律师费：
+
+<div class="lf-calc" id="lf-calc">
+<section class="lf-box" aria-label="律师费在线计算器">
+<div class="lf-head"><h3>律师费在线计算器</h3><span>依据文中三套收费标准 · 实时计算</span></div>
+<div class="lf-body">
+<div class="lf-input-row">
+<label for="lf-amount">案件标的额</label>
+<div class="lf-input-wrap"><input id="lf-amount" type="number" min="0" max="1000000000000" step="0.01" value="100000" inputmode="decimal" placeholder="请输入金额"><span>元</span></div>
+</div>
+<div class="lf-options"><button type="button" class="lf-reset" id="lf-clear">清空</button></div>
+<div class="lf-quick"><span>常用标的额：</span><button type="button" data-lf-amount="50000">5万</button><button type="button" data-lf-amount="100000">10万</button><button type="button" data-lf-amount="500000">50万</button><button type="button" data-lf-amount="1000000">100万</button><button type="button" data-lf-amount="5000000">500万</button><button type="button" data-lf-amount="10000000">1000万</button><button type="button" data-lf-amount="50000000">5000万</button><button type="button" data-lf-amount="100000000">1亿</button></div>
+<p class="lf-error" id="lf-error" hidden></p>
+</div>
+<div class="lf-results" aria-live="polite">
+<div class="lf-cards">
+<div class="lf-card lf-primary"><span>江西最低标准</span><strong id="lf-jiangxi">—</strong><small id="lf-jiangxi-note"></small></div>
+<div class="lf-card"><span>律师费标准之一</span><strong id="lf-standard1">—</strong><small id="lf-standard1-note"></small></div>
+<div class="lf-card lf-amber"><span>律师费标准之二</span><strong id="lf-standard2">—</strong><small id="lf-standard2-note"></small></div>
+</div>
+<h4>适用速算公式与计算结果</h4>
+<div class="lf-table-wrap"><table class="lf-table">
+<thead><tr><th>收费标准</th><th>速算公式</th><th class="lf-num">计算结果</th></tr></thead>
+<tbody id="lf-detail"></tbody>
+</table></div>
+<p class="lf-foot" id="lf-foot"></p>
+</div>
+</section>
+</div>
 
 ## 一、公式结果
 
@@ -217,7 +250,7 @@ IF(A3<C10*10000,A3*E10+G10,A3*E11+G11))))))))
 
 8.50000001-100000000元，金额×2%+666000元；
 
-9.100000000元以上，金额×1%+3366000元。
+9.100000000元以上，金额×1%+1666000元。
 
 ## 四、资源下载
 
