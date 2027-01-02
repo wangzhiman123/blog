@@ -2,7 +2,7 @@
 
 > 本仓库是个人博客的源代码。线上站点：**[2019527.xyz](https://2019527.xyz)**
 
-本站用来存放办案手记、类案复盘、诉讼程序笔记与文书模板，内容以民事诉讼、行政诉讼及司法案例研究为主，另有一小部分建站笔记与生活随笔。截至 2026 年 12 月 29 日，仓库内共 62 篇文章（含 1 篇私密示例文章），各栏目数量与总字数见首页看板。
+本站用来存放办案手记、类案复盘、诉讼程序笔记与文书模板，内容以民事诉讼、行政诉讼及司法案例研究为主，另有一小部分建站笔记与生活随笔。截至 2027 年 1 月 3 日，仓库内共 64 篇文章（含 1 篇私密示例文章），各栏目数量与总字数见首页看板。
 
 站内文章涉及的人物、金额、案号均已作脱敏处理，只讨论一般性的法律问题，**不构成针对任何个案的法律意见**。内容性质与转载规则见站内《免责声明》，个人信息处理说明见《隐私政策》。
 
@@ -13,8 +13,9 @@
 | 项目 | 内容 |
 | --- | --- |
 | 网址 | https://2019527.xyz |
-| 文章 | 62 篇（含 1 篇私密示例） |
+| 文章 | 64 篇（含 1 篇私密示例） |
 | 栏目 | 工作 · 学习 · 生活 · 其他 · 私密，下设非诉实务、诉讼实务、案例复盘、文书模板、办案工具、法律科普、建站笔记、日常随笔等子类；「私密」分类需输入访问密码，解锁后在分类页按时间轴（首页同款卡片）查看私密文章 |
+| 标签页 | `/tags/` 按热度分为高频 / 常用 / 单次三组卡片，支持「按热度 / 按标签名」排序切换与关键词筛选；仅统计公开文章 |
 | 搜索 | Pagefind 本地静态索引，不依赖第三方服务 |
 | 评论 | Twikoo |
 | 订阅 | [/index.xml](https://2019527.xyz/index.xml)（RSS） |
@@ -114,7 +115,8 @@ authors:
 | 私密内容密码 Secret | 仓库 Settings → Secrets and variables → Actions → `PRIVATE_CONTENT_PASSWORD`（网页上看不到内容） |
 | 私密分类门禁配置 | `content/categories/私密/_index.md`（`locked`、`locked_hint`） |
 | 私密门禁模板 / 解锁后时间轴列表 | `layouts/_partials/custom/locked-category.html`、`assets/scss/custom.scss` 末尾「私密分类解锁后的时间轴」段 |
-| 公开列表隐藏私密文章 | `layouts/_partials/custom/is-private-page.html`、`public-pages.html`；`layouts/_partials/init/global.html`、`layouts/section.html`、`layouts/tags.html`、`layouts/_partials/section/recently-updated.html` |
+| 标签页分组 / 排序 / 筛选 | `layouts/tags.html`、`layouts/_partials/custom/public-tags.html`；`assets/js/custom.js` 的 `initTagSearch()`；`assets/scss/custom.scss` 末尾「标签页」段（详见 `docs/03` 第 18 章） |
+| 公开列表隐藏私密文章 | `layouts/_partials/custom/is-private-page.html`、`public-pages.html`；`layouts/_partials/init/global.html`、`layouts/section.html`、`layouts/tags.html`、`layouts/_partials/custom/public-tags.html`、`layouts/taxonomy.html`、`layouts/_partials/section/recently-updated.html` |
 | 私密自动解锁脚本 | `assets/js/custom.js` 的 `initLockedCategory()` / `initEncryptedAutoUnlock()` |
 | 私密密码注入 / 加密流程 | `tools/inject-secrets.py`、`deploy.yml` 的注入与加密步骤 |
 | 辅助脚本 | `tools/fetch-pv.py`（阅读量）、`tools/submit-urls.py`（推送收录）、`tools/make-og-image.ps1`（分享图）、`tools/inject-secrets.py`（私密密码注入） |
