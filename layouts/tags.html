@@ -1,0 +1,37 @@
+{{- /* Tags Page（覆盖主题 tags.html）——多一件事：统计标签文章数时跳过私密文章，
+       与 term.html 里「标签页不展示私密文章」保持一致，避免出现「标签显示 1 篇、点进去是空」。
+       主题升级后请对照 themes/FixIt/layouts/tags.html 更新。 */ -}}
+{{- $tagCloud := .Site.Params.tag_cloud -}}
+{{- $stats := slice -}}
+{{- range .Site.Taxonomies.tags.ByCount -}}
+  {{- $count := 0 -}}
+  {{- range .WeightedPages -}}
+    {{- if not (partial "custom/is-private-page.html" .Page) -}}
+      {{- $count = add $count 1 -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if gt $count 0 -}}
+    {{- $stats = $stats | append (dict "Page" .Page "Count" $count) -}}
+  {{- end -}}
+{{- end -}}
+{{- if and $tagCloud.enable (eq $tagCloud.orderby "name") -}}
+  {{- $stats = sort $stats "Page.LinkTitle" "asc" -}}
+{{- end -}}
+
+<div class="tags{{ with $tagCloud.enable }} tag-cloud-tags{{ end }}">
+  {{- /* Tags Cloud */ -}}
+  {{- if $tagCloud.enable -}}
+    {{- $baseGrade := div ($tagCloud.peak_count | default 10) 10.0 -}}
+    {{- $minFont := $tagCloud.min | default 16 -}}
+    {{- $baseFont := div (sub ($tagCloud.max | default 32) $minFont) 10.0 -}}
+    {{- range $stats -}}
+      {{- $grade := math.Min (math.Floor (div (sub .Count 1) $baseGrade)) 10 -}}
+      {{- $fontSize := add $minFont (mul $grade $baseFont) -}}
+      <a href='{{ partial "function/escapeurl.html" .Page.RelPermalink }}' class="tag-item" data-grade="{{ $grade }}" style="--fi-tag-cloud-font: {{ $fontSize }}px">{{ .Page.LinkTitle }} <sup>{{ .Count }}</sup></a>
+    {{- end -}}
+  {{- else -}}
+    {{- range $stats -}}
+      <a href='{{ partial "function/escapeurl.html" .Page.RelPermalink }}' class="tag-item">{{ .Page.LinkTitle }} <sup>{{ .Count }}</sup></a>
+    {{- end -}}
+  {{- end -}}
+</div>

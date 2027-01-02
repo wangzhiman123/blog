@@ -11,7 +11,8 @@
   用 partialCached 调用，53 篇文章只遍历一次。
 */ -}}
 
-{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- /* 只统计公开文章：私密文章不在首页看板里体现数量与字数 */ -}}
+{{- $posts := partial "custom/public-pages.html" (where site.RegularPages "Section" "posts") -}}
 {{- $wordCount := 0 -}}
 {{- $imgCount := 0 -}}
 {{- $videoCount := 0 -}}

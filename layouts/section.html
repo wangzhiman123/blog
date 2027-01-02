@@ -1,0 +1,31 @@
+{{- /*
+  栏目页（/posts/ 等，覆盖主题 section.html）——多一件事：列表里不展示私密文章。
+  顶部标题的篇数、字数统计也按过滤后的公开文章计算。
+  主题升级后请对照 themes/FixIt/layouts/section.html 更新。
+*/ -}}
+{{- define "title" -}}
+  {{- title (.Params.Title | default ((T .Section) | default .Section | dict "Some" | T "allSome")) -}}
+  {{- if .Site.Params.with_site_title }} {{ .Site.Params.title_delimiter }} {{ .Site.Title }}{{- end -}}
+{{- end -}}
+
+{{- define "content" -}}
+  {{- $titleIcon := "fa-solid fa-feather" -}}
+  {{- with .Params.titleIcon -}}
+    {{- $titleIcon = . -}}
+  {{- end -}}
+  {{- $pages := partial "custom/public-pages.html" .Pages -}}
+  <div class="page archive">
+    {{- partial "section/archive-header.html" (dict
+      "Pages" $pages
+      "Title" (title (.Params.Title | default ((T .Section) | default .Section | dict "Some" | T "allSome")))
+      "Icon" $titleIcon
+    ) -}}
+    {{- partial "section/archive-meta.html" (dict "Page" . "Pages" $pages) -}}
+    {{- partial "section/archive-list.html" (dict
+      "Page" .
+      "Pages" $pages
+      "Paginate" (.Site.Params.section.paginate | default .Site.Params.paginate)
+      "DateFormat" (.Site.Params.section.date_format | default "01-02")
+    ) -}}
+  </div>
+{{- end -}}

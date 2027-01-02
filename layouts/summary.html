@@ -131,7 +131,11 @@
   {{- /* Footer */ -}}
   <div class="post-footer">
     <a href="{{ .RelPermalink }}">{{ T "single.readMore" }}</a>
-    {{- $tagTerms := .GetTerms "tags" -}}
+    {{- /* 私密文章只在私密分类里出现，标签页不列私密文章，所以卡片上也不显示标签链接 */ -}}
+    {{- $tagTerms := slice -}}
+    {{- if not (partial "custom/is-private-page.html" .) -}}
+      {{- $tagTerms = .GetTerms "tags" -}}
+    {{- end -}}
     {{- if $tagTerms -}}
       <div class="post-tags">
         {{- dict "Class" "fa-solid fa-tags me-1" | partial "plugin/icon.html" -}}

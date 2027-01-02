@@ -14,7 +14,7 @@
 | --- | --- |
 | 网址 | https://2019527.xyz |
 | 文章 | 62 篇（含 1 篇私密示例） |
-| 栏目 | 工作 · 学习 · 生活 · 其他 · 私密，下设非诉实务、诉讼实务、案例复盘、文书模板、办案工具、法律科普、建站笔记、日常随笔等子类；「私密」分类需输入访问密码查看列表 |
+| 栏目 | 工作 · 学习 · 生活 · 其他 · 私密，下设非诉实务、诉讼实务、案例复盘、文书模板、办案工具、法律科普、建站笔记、日常随笔等子类；「私密」分类需输入访问密码，解锁后在分类页按时间轴（首页同款卡片）查看私密文章 |
 | 搜索 | Pagefind 本地静态索引，不依赖第三方服务 |
 | 评论 | Twikoo |
 | 订阅 | [/index.xml](https://2019527.xyz/index.xml)（RSS） |
@@ -30,7 +30,7 @@
 | 搜索 | Pagefind 1.4.0，构建时生成中文索引 |
 | 评论 | Twikoo 云函数 |
 | 统计 | 百度统计 + vercount 阅读量 |
-| 私密内容 | 分类页密码门禁 + 文章正文 AES-256-GCM 加密；真密码只存仓库 Secret `PRIVATE_CONTENT_PASSWORD`，构建时注入 |
+| 私密内容 | 分类页密码门禁 + 文章正文 AES-256-GCM 加密；私密文章只在解锁后的私密分类页展示，首页（卡片、排行榜、页眉看板）、归档、栏目、标签、作者页与 RSS 均不显示；真密码只存仓库 Secret `PRIVATE_CONTENT_PASSWORD`，构建时注入 |
 | 配置 | `config/_default`（通用）、`config/production`（正式站点地址） |
 
 两个小特色：每篇文章除网页外还会生成一份 `/index.md` 纯净 Markdown，方便普通搜索引擎与未在禁止名单内的 AI 助手直接读取正文；`layouts/robots.txt` 对 Claude / Anthropic 系爬虫、抓取器与代理浏览器整站拒绝，并写入 `__usage_ai-training` 训练退出标记，其他搜索引擎与 AI 助手默认放行（声明不用于模型训练）。
@@ -89,7 +89,7 @@ authors:
 ## 提交后自动完成的事（不用手动做）
 
 - 构建 Hugo、压缩资源并发布到 GitHub Pages。
-- 对带 `password` 的私密文章执行构建后加密（AES-256-GCM），并把私密文章和私密分类排除在收录与搜索之外。
+- 对带 `password` 的私密文章执行构建后加密（AES-256-GCM），并把私密文章和私密分类排除在首页、归档、标签、栏目、作者页、收录与搜索之外。
 - 构建前从仓库 Secret `PRIVATE_CONTENT_PASSWORD` 注入私密内容密码（详见 [docs/02](docs/02-私密内容与密码访问.md)）。
 - 生成 Pagefind 搜索索引、站点地图 `sitemap.xml`、RSS。
 - 为每篇文章生成 `/index.md` 纯净 Markdown 版本。
@@ -113,7 +113,9 @@ authors:
 | 构建与部署流程 | `.github/workflows/deploy.yml`（内有版本锁定和升级说明） |
 | 私密内容密码 Secret | 仓库 Settings → Secrets and variables → Actions → `PRIVATE_CONTENT_PASSWORD`（网页上看不到内容） |
 | 私密分类门禁配置 | `content/categories/私密/_index.md`（`locked`、`locked_hint`） |
-| 私密门禁模板 / 自动解锁脚本 | `layouts/_partials/custom/locked-category.html`、`assets/js/custom.js` 的 `initLockedCategory()` / `initEncryptedAutoUnlock()` |
+| 私密门禁模板 / 解锁后时间轴列表 | `layouts/_partials/custom/locked-category.html`、`assets/scss/custom.scss` 末尾「私密分类解锁后的时间轴」段 |
+| 公开列表隐藏私密文章 | `layouts/_partials/custom/is-private-page.html`、`public-pages.html`；`layouts/_partials/init/global.html`、`layouts/section.html`、`layouts/tags.html`、`layouts/_partials/section/recently-updated.html` |
+| 私密自动解锁脚本 | `assets/js/custom.js` 的 `initLockedCategory()` / `initEncryptedAutoUnlock()` |
 | 私密密码注入 / 加密流程 | `tools/inject-secrets.py`、`deploy.yml` 的注入与加密步骤 |
 | 辅助脚本 | `tools/fetch-pv.py`（阅读量）、`tools/submit-urls.py`（推送收录）、`tools/make-og-image.ps1`（分享图）、`tools/inject-secrets.py`（私密密码注入） |
 | 全部说明文档 | `docs/README.md`（文档中心，按任务导航） |

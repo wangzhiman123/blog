@@ -42,7 +42,7 @@
     {{- $mainSections := site.Params.mainSections | default (slice "posts") -}}
     {{- $items := slice -}}
 
-    {{- range where site.RegularPages "Section" "in" $mainSections -}}
+    {{- range partial "custom/public-pages.html" (where site.RegularPages "Section" "in" $mainSections) -}}
       {{- $key := (urls.Parse .RelPermalink).Path -}}
       {{- if isset $pv $key -}}
         {{- /* JSON 里的数字是 float64，直接 %d 会打印成 %!d(float64=19)，先转整数 */ -}}

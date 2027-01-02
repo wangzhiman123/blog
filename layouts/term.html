@@ -3,6 +3,7 @@
 
   categories 的页面顶部多一段层级导航（面包屑 + 同级分类）；
   tags / authors 等其他 taxonomy 保持主题原样。
+  非加密的分类 / 标签 / 作者页会过滤掉私密文章，私密文章只在解锁后的「私密」分类页出现。
 */ -}}
 {{- define "title" -}}
   {{- .Title }} - {{ T .Data.Singular | default .Data.Singular -}}
@@ -12,12 +13,16 @@
 {{- define "content" -}}
   {{- $icon := .Params.titleIcon | default (dict "Taxonomy" .Data.Singular "Slot" "term" | partial "function/get-taxonomy-icon.html") -}}
   {{- $pages := .Pages -}}
+  {{- if not (and (eq .Data.Plural "categories") .Params.locked) -}}
+    {{- /* 普通分类 / 标签 / 作者页：不展示私密文章 */ -}}
+    {{- $pages = partial "custom/public-pages.html" $pages -}}
+  {{- end -}}
   <div class="page archive">
     {{- if eq .Data.Plural "categories" -}}
       {{- partial "custom/category-term-nav.html" . -}}
     {{- end -}}
     {{- if and (eq .Data.Plural "categories") .Params.locked -}}
-      {{- /* 加密分类：先显示密码门禁，解锁后才显示文章列表 */ -}}
+      {{- /* 加密分类：先显示密码门禁，解锁后才显示文章列表（首页卡片形式，按时间倒序） */ -}}
       {{- partial "custom/locked-category.html" . -}}
     {{- else -}}
       {{- partial "section/archive-header.html" (dict

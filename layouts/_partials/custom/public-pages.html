@@ -1,0 +1,13 @@
+{{- /*
+  从页面集合里去掉私密文章，返回剩下的公开页面
+
+  用法：{{ $public := partial "custom/public-pages.html" $pages }}
+  说明：保持原有顺序；过滤规则见 custom/is-private-page.html。
+*/ -}}
+{{- $public := slice -}}
+{{- range . -}}
+  {{- if not (partial "custom/is-private-page.html" .) -}}
+    {{- $public = $public | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $public -}}

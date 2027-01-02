@@ -1402,7 +1402,8 @@ main.fi-container > .page.home.posts {
 //   卡片内部本来就是 grid（标题 / 摘要 / meta 三行 + 右侧图），这里只是把
 //   外面再套一层网格。grid item 默认 stretch，同一行的卡片自动等高。
 // -----------------------------------------------------------------------------
-.page.home.posts .home-post-list {
+.page.home.posts .home-post-list,
+.private-timeline .home-post-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
@@ -1418,7 +1419,8 @@ main.fi-container > .page.home.posts {
 
 // 768–959px：两列已经偏窄，右侧缩略图会把标题挤掉，这一档先丢掉图
 @media (min-width: 768px) and (max-width: 959px) {
-  .page.home.posts .home-post-list > .summary.has-thumb {
+  .page.home.posts .home-post-list > .summary.has-thumb,
+  .private-timeline .home-post-list > .summary.has-thumb {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       'title'
@@ -1436,7 +1438,8 @@ main.fi-container > .page.home.posts {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .page.home.posts .home-post-list {
+  .page.home.posts .home-post-list,
+  .private-timeline .home-post-list {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -2084,4 +2087,52 @@ main.fi-container > .page.home.posts {
 
 .locked-content[hidden] {
   display: none;
+}
+
+// -----------------------------------------------------------------------------
+// 私密分类解锁后的时间轴（layouts/_partials/custom/locked-category.html）
+//   左边一条竖线 + 年份圆点，年份下面是与首页相同的两列卡片（.home-post-list）。
+//   卡片样式完全复用首页，这里只画时间轴和年份标题。
+// -----------------------------------------------------------------------------
+.private-timeline {
+  position: relative;
+  margin-top: 1rem;
+  padding-left: 1.75rem;
+  border-left: 2px solid var(--fi-global-border-color);
+}
+
+.private-timeline__group + .private-timeline__group {
+  margin-top: 1.5rem;
+}
+
+.private-timeline__year {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--fi-global-font-color);
+}
+
+.private-timeline__dot {
+  position: absolute;
+  left: calc(-1.75rem - 7px);
+  top: 50%;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background-color: var(--fi-primary);
+  box-shadow: 0 0 0 3px var(--fi-global-background-color);
+  transform: translateY(-50%);
+}
+
+@media (max-width: 767px) {
+  .private-timeline {
+    padding-left: 1.25rem;
+  }
+
+  .private-timeline__dot {
+    left: calc(-1.25rem - 7px);
+  }
 }

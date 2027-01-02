@@ -7,13 +7,23 @@
     2. assets/js/custom.js 的 initLockedCategory() 校验输入密码的 SHA-256 是否等于
        _index.md 里的 password_sha256，正确才去掉 hidden 显示列表；
     3. 解锁状态记在 localStorage（按分类名分开存），下次进这个分类不用再输。
+  解锁后的列表：与首页文章区一致 —— 两列卡片（summary.html），按发布日期从新到旧
+        （时间轴顺序），并按年份分组、左侧带时间轴竖线；分页篇数与首页相同。
   注意：这层门禁只挡普通访客（列表和标题仍存在于 HTML 源码里）；文章正文的保密靠
        每篇文章 front matter 的 password 字段（FixIt 原生 AES 加密，见部署里的加密步骤）。
 */ -}}
 
-{{- $pages := .Pages -}}
+{{- $page := . -}}
+{{- $pages := .Pages.ByDate.Reverse -}}
 {{- $icon := .Params.titleIcon | default (dict "Taxonomy" .Data.Singular "Slot" "term" | partial "function/get-taxonomy-icon.html") -}}
 {{- $hash := .Params.password_sha256 | default "" | lower -}}
+{{- $paginate := .Site.Params.home.posts.paginate | default .Site.Params.paginate -}}
+{{- $paginator := false -}}
+{{- with $paginate -}}
+  {{- $paginator = $page.Paginate $pages . -}}
+{{- else -}}
+  {{- $paginator = $page.Paginate $pages -}}
+{{- end -}}
 
 <div class="locked-gate" data-locked-gate data-term="{{ .Data.Term }}" data-hash="{{ $hash }}">
   <div class="locked-gate__card">
@@ -43,10 +53,21 @@
     "Icon" $icon
   ) -}}
   {{- partial "section/archive-meta.html" (dict "Page" . "Pages" $pages) -}}
-  {{- partial "section/archive-list.html" (dict
-    "Page" .
-    "Pages" $pages
-    "Paginate" (.Site.Params.list.paginate | default .Site.Params.paginate)
-    "DateFormat" (.Site.Params.list.dateFormat | default "01-02")
-  ) -}}
+  {{- with $paginator.Pages -}}
+    <div class="private-timeline">
+      {{- range .GroupByDate "2006" }}
+        <section class="private-timeline__group">
+          <h2 class="private-timeline__year">
+            <span class="private-timeline__dot" aria-hidden="true"></span>{{ .Key }}
+          </h2>
+          <div class="home-post-list">
+            {{- range .Pages -}}
+              {{ .Render "summary" }}
+            {{- end -}}
+          </div>
+        </section>
+      {{- end }}
+    </div>
+  {{- end -}}
+  {{- partial "base/paginator.html" $page -}}
 </div>

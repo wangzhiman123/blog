@@ -1,0 +1,51 @@
+{{- /*
+  Global initialization partial.
+
+  Merges translations, resolves main section pages, stores them for cross-partial
+  access, and sets up the GitHub API token header from the HUGO_PARAMS_GHTOKEN
+  environment variable.
+*/ -}}
+
+{{- $pages := .Site.RegularPages }}
+
+{{- /* Merge missing translations from other languages */ -}}
+{{- if .Site.Params.enable_translation_merge -}}
+  {{- range .Site.Home.Translations -}}
+    {{- $pages = $pages | lang.Merge .Site.RegularPages -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Set pages of main sections */ -}}
+{{- $pages = where $pages "Section" "in" .Site.MainSections -}}
+{{- $pages = $pages | union (where .Site.RegularPages "Type" "in" .Site.MainSections) -}}
+{{- /*
+  私密文章不进 mainSectionPages：
+  首页文章列表、归档页、首页 RSS、作者归档、相关文章、上一篇/下一篇都从这里取数，
+  过滤后私密文章不会在这些公开位置出现；「私密」分类页用的是 taxonomy 自己的
+  .Pages，不受影响，解锁后仍能看到全部私密文章。
+  覆盖主题 themes/FixIt/layouts/_partials/init/global.html，主题升级后请对照更新。
+*/ -}}
+{{- $pages = partial "custom/public-pages.html" $pages -}}
+{{- .Site.Store.Set "mainSectionPages" $pages -}}
+
+{{- /*
+  上一篇 / 下一篇（主题 single/footer.html 直接读这个缓存）也按过滤后的顺序生成，
+  否则公开文章的「下一篇」可能指向私密文章。这里与主题的算法保持一致：
+  先按 mainSections 的栏目树深度优先取页，再补上不在树里的页面。
+*/ -}}
+{{- $grouped := slice -}}
+{{- range uniq .Site.MainSections -}}
+  {{- with site.GetPage . -}}
+    {{- $grouped = $grouped | append (partial "function/pages-tree.html" .) -}}
+  {{- end -}}
+{{- end -}}
+{{- $grouped = partial "custom/public-pages.html" $grouped -}}
+{{- $grouped = $grouped | append (complement $grouped $pages) -}}
+{{- .Site.Store.Set "mainSectionPagesGrouped" $grouped -}}
+
+{{- /* Select the scope named `public_repo` to generate personal access token */ -}}
+{{- $header := dict "Authorization" "" -}}
+{{- with (getenv "HUGO_PARAMS_GHTOKEN") -}}
+  {{- $header = dict "Authorization" (printf "token %v" .)  -}}
+{{- end -}}
+{{- hugo.Store.Set "githubTokenHeader" $header -}}

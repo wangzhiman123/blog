@@ -19,6 +19,8 @@
 {{- $pages := $ctx.RegularPages -}}
 {{- if $ctx.IsHome -}}
   {{- $pages = where $ctx.Site.RegularPages "Section" "in" $ctx.Site.MainSections -}}
+  {{- /* 私密文章不进首页 RSS */ -}}
+  {{- $pages = partial "custom/public-pages.html" $pages -}}
 {{- end -}}
 {{- /* 不额外排序：沿用 Hugo 的默认页面顺序（权重→日期→标题），这样条目顺序与 /index.xml 完全一致 */ -}}
 {{- $pages = first 10 $pages -}}
