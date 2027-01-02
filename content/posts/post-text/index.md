@@ -212,9 +212,9 @@ authors:
 居中大引用用短代码：
 
 ```markdown
-{{< center-quote >}}
+{{</* center-quote */>}}
 法律的生命不在于逻辑，而在于经验。
-{{< /center-quote >}}
+{{</* /center-quote */>}}
 ```
 
 {{< center-quote >}}
@@ -226,9 +226,9 @@ authors:
 写法：`type` 是类型，`title` 可自定义标题，`open=false` 表示默认收起。
 
 ```markdown
-{{< admonition type=tip title="小技巧" >}}
+{{</* admonition type=tip title="小技巧" */>}}
 这里是提示内容，可以放 **加粗**、`代码` 和列表。
-{{< /admonition >}}
+{{</* /admonition */>}}
 ```
 
 四种最常用的效果：
@@ -308,7 +308,7 @@ authors:
 ### 7.2 带说明的图（image 短代码）
 
 ```markdown
-{{< image src="/images/示例.jpg" alt="说明文字" caption="图 1 图片下方的说明" width="972" height="589" >}}
+{{</* image src="/images/示例.jpg" alt="说明文字" caption="图 1 图片下方的说明" width="972" height="589" */>}}
 ```
 
 `src` 图片地址、`alt` 替代文字、`caption` 图注、`width` / `height` 尺寸、`linked` 是否可点击、`class` 自定义样式类。
@@ -324,7 +324,7 @@ authors:
 ### 7.4 B 站视频
 
 ```markdown
-{{< bilibili id="BV1aW411172V" >}}
+{{</* bilibili id="BV1aW411172V" */>}}
 ```
 
 常用参数：`p="2"` 分 P、`t="60"` 从 60 秒开始、`autoplay=true`、`danmaku=false` 关弹幕。
@@ -427,14 +427,14 @@ flowchart LR
 {{< tabs >}}
 {{% tab title="写法" %}}
 ```markdown
-{{< tabs >}}
-{{% tab title="写法" %}}
+{{</* tabs */>}}
+{{%/* tab title="写法" */%}}
 这里写第一个标签页的内容。
-{{% /tab %}}
-{{% tab title="效果" %}}
+{{%/* /tab */%}}
+{{%/* tab title="效果" */%}}
 这里写第二个标签页的内容。
-{{% /tab %}}
-{{< /tabs >}}
+{{%/* /tab */%}}
+{{</* /tabs */>}}
 ```
 {{% /tab %}}
 {{% tab title="效果" %}}
@@ -464,7 +464,7 @@ flowchart LR
 写法：开头配置结束后先放短代码，再放带对应类名的 HTML 容器（样式作用域已限定，不会影响其他文章）。
 
 ```markdown
-{{< litigation-fee-assets >}}
+{{</* litigation-fee-assets */>}}
 
 <div class="sf-calc" id="sf-calc">
 <!-- 计算器页面结构，参考 /posts/post-038/ 的 index.md -->
